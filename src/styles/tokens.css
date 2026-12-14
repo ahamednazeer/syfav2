@@ -1,0 +1,150 @@
+/* ==========================================================================
+   SYFA — Kinetic Playground Design Tokens
+   Mature Architectural System: Stripe × Linear × Dropbox-Brand × SYFA
+   Three-Layer Architecture: Primitives -> Semantics -> Components
+   WCAG AA/AAA Verified Neutral-First + Surgical Accent Pairings
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     Layer 1: Primitives (Refined Neutrals, Surgical Brand Accents, Type, Radii)
+     ------------------------------------------------------------------------ */
+  --p-chalk: #ffffff;
+  --p-alabaster: #f7f6f2;
+  --p-alabaster-deep: #efece6;
+  --p-jet: #111318;
+  --p-jet-elevated: #1c1f26;
+  --p-ink-soft: #4b505b;
+  --p-ink-muted: #686e7b;
+
+  /* Surgical Brand Accents (Used with discipline on dots, top bars, CTAs) */
+  --p-ultramarine: #2451ff;      /* WCAG AA with #FFFFFF: 5.68:1 */
+  --p-ultramarine-deep: #183dd1; /* WCAG AAA with #FFFFFF: 7.55:1 */
+  --p-ultramarine-soft: #dbe4ff;
+
+  --p-mint: #00b274;             /* Crisp studio emerald accent */
+  --p-mint-deep: #008c5b;
+  --p-mint-soft: #d2f5e7;
+
+  --p-marigold: #e59d00;         /* Warm architectural gold accent */
+  --p-marigold-deep: #c78700;
+  --p-marigold-soft: #fff0c7;
+
+  --p-coral: #dc3545;            /* Crisp studio crimson accent */
+  --p-coral-deep: #b82332;       /* WCAG AA with #FFFFFF: 6.18:1 */
+  --p-coral-error: #bf1b2c;      /* WCAG AA on #F7F6F2: 5.95:1 */
+  --p-coral-soft: #fde0e3;
+
+  --p-iris: #6842ff;             /* WCAG AA with #FFFFFF: 5.45:1 */
+  --p-iris-deep: #512ce6;        /* WCAG AAA with #FFFFFF: 7.35:1 */
+  --p-iris-soft: #e6dfff;
+
+  /* Typography — Wired to next/font/google CSS variables for zero CLS */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --text-hero: clamp(2.85rem, 7vw, 6rem);
+  --text-page-hero: clamp(2.35rem, 5vw, 4.4rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.5rem);
+  --text-h3: clamp(1.35rem, 2.1vw, 1.85rem);
+  --text-lead: clamp(1.05rem, 1.4vw, 1.24rem);
+  --text-body: 1.0625rem; /* 17px */
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+
+  /* Mature Architectural Radii */
+  --radius-pill: 9999px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6.5rem;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 320ms;
+  --dur-slow: 520ms;
+
+  /* Shadows (Crisp Studio Tactile, Zero Muddy Blurs) */
+  --shadow-island: 0 10px 28px rgba(17, 19, 24, 0.08), 0 1px 2px rgba(17, 19, 24, 0.06);
+  --shadow-card: 0 6px 20px rgba(17, 19, 24, 0.05);
+  --shadow-card-hover: 0 14px 32px rgba(17, 19, 24, 0.07);
+  --shadow-modal: 0 28px 72px rgba(17, 19, 24, 0.28);
+
+  /* ------------------------------------------------------------------------
+     Layer 2: Semantics (Surfaces, Inks, Borders, Theme Pairings)
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--p-chalk);
+  --bg-surface: var(--p-alabaster);
+  --bg-surface-strong: var(--p-alabaster-deep);
+  --ink-primary: var(--p-jet);
+  --ink-secondary: var(--p-ink-soft);
+  --ink-muted: var(--p-ink-muted);
+  --ink-on-dark: var(--p-chalk);
+
+  --border-hairline: rgba(17, 19, 24, 0.09);
+  --border-strong: rgba(17, 19, 24, 0.18);
+  --focus-ring: var(--p-ultramarine);
+  --focus-ring-light: var(--p-marigold);
+
+  /* Strict WCAG AA/AAA Theme Accent & Pairing Tokens */
+  --theme-ultramarine-bg: var(--p-ultramarine);
+  --theme-ultramarine-ink: var(--p-chalk);
+
+  --theme-mint-bg: var(--p-mint);
+  --theme-mint-ink: var(--p-jet);
+
+  --theme-marigold-bg: var(--p-marigold);
+  --theme-marigold-ink: var(--p-jet);
+
+  --theme-coral-bg: var(--p-coral);
+  --theme-coral-ink: var(--p-chalk);
+
+  --theme-coral-deep-bg: var(--p-coral-deep);
+  --theme-coral-deep-ink: var(--p-chalk);
+
+  --theme-iris-bg: var(--p-iris);
+  --theme-iris-ink: var(--p-chalk);
+
+  --theme-jet-bg: var(--p-jet);
+  --theme-jet-ink: var(--p-chalk);
+
+  /* Dynamic Course Playground Semantic Palette (updated dynamically on tab switch) */
+  --course-bg: var(--p-ultramarine);
+  --course-ink: var(--p-chalk);
+  --course-ink-soft: rgba(255, 255, 255, 0.9);
+  --course-surface: rgba(255, 255, 255, 0.14);
+  --course-surface-active: #ffffff;
+  --course-surface-active-ink: #111318;
+  --course-border: rgba(255, 255, 255, 0.28);
+  --course-cta-bg: var(--p-marigold);
+  --course-cta-ink: var(--p-jet);
+  --course-pill-bg: rgba(17, 19, 24, 0.28);
+  --course-pill-ink: var(--p-chalk);
+
+  /* ------------------------------------------------------------------------
+     Layer 3: Components
+     ------------------------------------------------------------------------ */
+  --container-max: 1280px;
+  --container-pad: clamp(1rem, 3.2vw, 2.75rem);
+  --nav-offset: 96px;
+  --touch-min: 44px;
+  --poster-radius: 18px;
+  --stage-radius: 20px;
+}

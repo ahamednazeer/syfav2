@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SYFA — Final-Year Software Projects, Hands-On Courses &amp; Internships</title>
+  <meta name="description" content="SYFA is a hands-on software project and IT training studio where CS, IT, MCA, BCA, and Diploma students build real final-year projects, learn modern stacks, and complete practical internships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ====================================================================
+       3-Island Floating Top Navigation
+       ==================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-islands">
+      <!-- Left Island: Bold Jet Brand Pill -->
+      <a class="island brand-island" href="#top" aria-label="SYFA Studio Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="9" height="9" rx="3" fill="#2451FF" />
+            <circle cx="17.5" cy="6.5" r="4.5" fill="#00C882" />
+            <path d="M2 15.5C2 13.567 3.567 12 5.5 12H11V21H5.5C3.567 21 2 19.433 2 17.5V15.5Z" fill="#FFBA08" />
+            <rect x="13" y="13" width="9" height="9" rx="4.5" fill="#FF4D5E" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">SYFA</span>
+      </a>
+
+      <!-- Center Island: Soft Alabaster Navigation Pill -->
+      <nav class="island nav-island" aria-label="Primary navigation">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#courses">Courses</a>
+        <a class="nav-link" href="#internships">Internships</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+      </nav>
+
+      <!-- Right Island: Vibrant Ultramarine CTA Pill -->
+      <a class="island cta-island" href="#enquire">
+        <span>Talk to a Mentor</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <!-- Mobile Menu Trigger (< 860px) -->
+      <button
+        type="button"
+        class="island menu-island"
+        id="mobile-menu-open"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span>Menu</span>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 6H15M3 12H15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Pop-Modernist Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="mobile-drawer-top">
+      <span class="brand-wordmark" style="font-size: 1.5rem;">SYFA</span>
+      <button type="button" class="mobile-close-btn" id="mobile-menu-close" aria-label="Close navigation menu">
+        <span>Close</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+      <a class="mobile-drawer-link" href="#projects">Projects</a>
+      <a class="mobile-drawer-link" href="#courses">Courses</a>
+      <a class="mobile-drawer-link" href="#internships">Internships</a>
+      <a class="mobile-drawer-link" href="#how-it-works">How It Works</a>
+    </nav>
+
+    <div class="mobile-drawer-footer">
+      <a class="mobile-drawer-cta" href="#enquire">Talk to a Mentor</a>
+      <p style="font-size: 0.9rem; opacity: 0.86;">Final-year software builds, practical coding tracks &amp; campus training.</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ==================================================================
+         Hero: Monumental Inline-Pill Headline + Interactive Kinetic Canvas
+         ================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <h1 class="hero-title">
+            Turn
+            <span class="inline-pill inline-pill--cobalt" aria-hidden="true">
+              <svg viewBox="0 0 44 32" fill="none">
+                <rect x="4" y="5" width="16" height="16" rx="5" fill="#FFBA08" />
+                <circle cx="30" cy="19" r="9" fill="#FFFFFF" />
+                <circle cx="30" cy="19" r="3.5" fill="#2451FF" />
+              </svg>
+            </span>
+            ideas into real
+            <span class="inline-pill inline-pill--mint" aria-hidden="true">
+              <svg viewBox="0 0 46 32" fill="none">
+                <path d="M8 10L16 16L8 22" stroke="#111111" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="21" y="19" width="16" height="4" rx="2" fill="#111111" />
+                <circle cx="34" cy="10" r="4.5" fill="#2451FF" />
+              </svg>
+            </span>
+            software.
+          </h1>
+
+          <p class="hero-lead">
+            SYFA is a hands-on engineering studio where CS, IT, MCA, BCA, and Diploma students build final-year projects, master modern stacks, and explain every single line with confidence.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-jet" href="#projects">Explore Student Builds</a>
+            <a class="btn btn-marigold" href="#courses">Pick a Course Track</a>
+          </div>
+        </div>
+
+        <!-- Signature Live Interactive Kinetic Technology Canvas Stage -->
+        <div class="playground-stage" aria-label="Interactive kinetic software modules playground">
+          <canvas
+            id="playground-canvas"
+            class="playground-canvas"
+            aria-label="Interactive playground displaying floating connected geometric software modules. Click or move pointer to ripple and play."
+          ></canvas>
+
+          <div class="playground-topbar">
+            <div class="stage-badge">
+              <span class="stage-dot" id="stage-dot" aria-hidden="true"></span>
+              <span id="stage-status">Studio Mix — Live interactive software modules</span>
+            </div>
+            <div class="stage-hint" aria-hidden="true">Move pointer or click anywhere to ripple</div>
+          </div>
+
+          <div class="playground-controls">
+            <div class="control-group" role="group" aria-label="Playground visual mode">
+              <button type="button" class="stage-btn" data-stage-mode="mix" aria-pressed="true">Studio Mix</button>
+              <button type="button" class="stage-btn" data-stage-mode="ai" aria-pressed="false">AI Mode</button>
+              <button type="button" class="stage-btn" data-stage-mode="web" aria-pressed="false">Web Mode</button>
+              <button type="button" class="stage-btn" data-stage-mode="cyber" aria-pressed="false">Cyber Mode</button>
+            </div>
+
+            <button type="button" class="stage-btn stage-btn--shuffle" id="stage-shuffle">
+              Shuffle Physics
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 1: Collectible Color-Blocked Project Posters (#projects)
+         ================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Final-year builds worth showing off.</h2>
+          <p class="section-sub">
+            Representative student builds crafted for real college demos and viva panels. Click any poster to open the full architecture, stack, and review roadmap.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter sample projects by discipline">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+          <button type="button" class="filter-pill" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          <button type="button" class="filter-pill" data-filter="python" aria-pressed="false">Python</button>
+          <button type="button" class="filter-pill" data-filter="java" aria-pressed="false">Java</button>
+          <button type="button" class="filter-pill" data-filter="cyber" aria-pressed="false">Cybersecurity</button>
+          <button type="button" class="filter-pill" data-filter="iot" aria-pressed="false">IoT &amp; Cloud</button>
+        </div>
+
+        <div class="poster-grid" id="poster-grid">
+          <!-- Poster 1: Electric Ultramarine + New 3D Kinetic Totems Sculpture -->
+          <button
+            type="button"
+            class="poster-card poster-card--featured poster--ultramarine"
+            data-project-id="pulsegrid"
+            data-categories="iot fullstack"
+            aria-label="Inspect PulseGrid Cloud Ops project details"
+          >
+            <div class="poster-top">
+              <span class="poster-pill">IoT &amp; Cloud</span>
+              <span class="poster-inspect-cue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5M13 5H7M13 5V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="poster-art poster-art--photo">
+              <img
+                src="../assets/art-kinetic-totems.jpg"
+                alt="Glossy ultramarine, acid-mint, marigold, and coral 3D modular system sculpture"
+                loading="lazy"
+                width="1344"
+                height="756"
+              />
+            </div>
+
+            <div class="poster-copy">
+              <h3 class="poster-title">PulseGrid Cloud Ops</h3>
+              <p class="poster-hook">Watch distributed microservices route live traffic, heal bottlenecks, and scale in real time.</p>
+            </div>
+          </button>
+
+          <!-- Poster 2: Acid Mint + Bespoke Oversized Pop-Modernist SVG -->
+          <button
+            type="button"
+            class="poster-card poster-card--companion poster--mint"
+            data-project-id="visionaid"
+            data-categories="ai python"
+            aria-label="Inspect VisionAid MedScan project details"
+          >
+            <div class="poster-top">
+              <span class="poster-pill">AI &amp; ML · Python</span>
+              <span class="poster-inspect-cue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5M13 5H7M13 5V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="poster-art poster-art--svg" aria-hidden="true">
+              <svg viewBox="0 0 420 260" fill="none">
+                <rect x="28" y="24" width="364" height="212" rx="28" fill="#111111" />
+                <path d="M74 130C112 68 158 54 210 54C262 54 308 68 346 130C308 192 262 206 210 206C158 206 112 192 74 130Z" fill="#FFFFFF" />
+                <circle cx="210" cy="130" r="54" fill="#2451FF" />
+                <circle cx="210" cy="130" r="24" fill="#FFBA08" />
+                <circle cx="210" cy="130" r="9" fill="#111111" />
+                <rect x="136" y="72" width="148" height="116" rx="18" stroke="#00C882" stroke-width="4" stroke-dasharray="10 8" />
+                <circle cx="88" cy="64" r="14" fill="#FF4D5E" />
+                <rect x="314" y="176" width="52" height="24" rx="12" fill="#00C882" />
+                <path d="M52 196H122" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+                <path d="M52 212H96" stroke="#FFBA08" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="poster-copy">
+              <h3 class="poster-title">VisionAid MedScan</h3>
+              <p class="poster-hook">Explainable medical image triage that highlights every region behind its prediction.</p>
+            </div>
+          </button>
+
+          <!-- Poster 3: Solar Marigold + Tactile Hardware Artwork -->
+          <button
+            type="button"
+            class="poster-card poster-card--half poster--marigold"
+            data-project-id="sensedesk"
+            data-categories="iot python"
+            aria-label="Inspect SenseDesk Campus IoT project details"
+          >
+            <div class="poster-top">
+              <span class="poster-pill">IoT &amp; Python</span>
+              <span class="poster-inspect-cue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5M13 5H7M13 5V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="poster-art poster-art--photo">
+              <img
+                src="../assets/art-tactile-hardware.jpg"
+                alt="Modular brushed aluminum tactile hardware blocks with rotary dial and toggle switches"
+                loading="lazy"
+                width="1344"
+                height="756"
+              />
+            </div>
+
+            <div class="poster-copy">
+              <h3 class="poster-title">SenseDesk Campus IoT</h3>
+              <p class="poster-hook">Stream classroom energy, air quality, and occupancy sensors into an instant alert console.</p>
+            </div>
+          </button>
+
+          <!-- Poster 4: Punch Coral (Jet Ink for WCAG AA) + Bespoke SVG -->
+          <button
+            type="button"
+            class="poster-card poster-card--half poster--coral"
+            data-project-id="shieldtrace"
+            data-categories="cyber python"
+            aria-label="Inspect ShieldTrace Threat Watch project details"
+          >
+            <div class="poster-top">
+              <span class="poster-pill">Cybersecurity</span>
+              <span class="poster-inspect-cue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5M13 5H7M13 5V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="poster-art poster-art--svg" aria-hidden="true">
+              <svg viewBox="0 0 420 260" fill="none">
+                <rect x="24" y="20" width="372" height="220" rx="28" fill="#111111" />
+                <circle cx="152" cy="130" r="78" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.28" />
+                <circle cx="152" cy="130" r="52" stroke="#FFBA08" stroke-width="4" />
+                <path d="M152 72L198 92V132C198 164 178 184 152 194C126 184 106 164 106 132V92L152 72Z" fill="#00C882" />
+                <path d="M137 132L148 143L171 118" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="246" y="64" width="116" height="32" rx="16" fill="#2451FF" />
+                <rect x="246" y="112" width="88" height="32" rx="16" fill="#FFFFFF" />
+                <rect x="246" y="160" width="116" height="32" rx="16" fill="#FFBA08" />
+                <circle cx="348" cy="128" r="14" fill="#FF4D5E" />
+              </svg>
+            </div>
+
+            <div class="poster-copy">
+              <h3 class="poster-title">ShieldTrace Threat Watch</h3>
+              <p class="poster-hook">Spot brute-force login bursts and suspicious packet patterns before an intrusion spreads.</p>
+            </div>
+          </button>
+
+          <!-- Poster 5: Electric Iris + Isometric System Architecture Artwork -->
+          <button
+            type="button"
+            class="poster-card poster-card--companion poster--iris"
+            data-project-id="learnloop"
+            data-categories="fullstack ai"
+            aria-label="Inspect LearnLoop Study Hub project details"
+          >
+            <div class="poster-top">
+              <span class="poster-pill">Full-Stack · MERN</span>
+              <span class="poster-inspect-cue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5M13 5H7M13 5V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="poster-art poster-art--photo">
+              <img
+                src="../assets/art-isometric-system.jpg"
+                alt="Isometric layered architectural diagram of interconnected web services and data nodes"
+                loading="lazy"
+                width="1344"
+                height="756"
+              />
+            </div>
+
+            <div class="poster-copy">
+              <h3 class="poster-title">LearnLoop Study Hub</h3>
+              <p class="poster-hook">A real-time collaborative notes, practice quiz, and peer code-review space for campuses.</p>
+            </div>
+          </button>
+
+          <!-- Poster 6: Crisp Jet + Glass & Brass Precision Sculpture -->
+          <button
+            type="button"
+            class="poster-card poster-card--featured poster--jet"
+            data-project-id="ledgerflow"
+            data-categories="java fullstack"
+            aria-label="Inspect LedgerFlow Core Engine project details"
+          >
+            <div class="poster-top">
+              <span class="poster-pill">Java · Spring Boot</span>
+              <span class="poster-inspect-cue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5M13 5H7M13 5V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="poster-art poster-art--photo">
+              <img
+                src="../assets/art-glass-sculpture.jpg"
+                alt="Architectural glass and brass precision sculptural engine in a dark gallery space"
+                loading="lazy"
+                width="1344"
+                height="756"
+              />
+            </div>
+
+            <div class="poster-copy">
+              <h3 class="poster-title">LedgerFlow Core Engine</h3>
+              <p class="poster-hook">Role-based billing, inventory tracking, and tamper-evident audit trails built with Spring Boot.</p>
+            </div>
+          </button>
+
+          <div class="poster-empty" id="poster-empty" hidden>
+            <p>No sample builds match that filter yet. Try switching back to All builds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 2: Color-Shifting Interactive Course Playground (#courses)
+         ================================================================== -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Learn by shipping real software.</h2>
+          <p class="section-sub">
+            Switch tracks below to watch the studio shift into each discipline’s build roadmap — zero slide-deck fatigue, pure practical engineering.
+          </p>
+        </div>
+
+        <div class="course-playground" id="course-playground">
+          <div class="course-tabs" role="tablist" aria-label="Technical course tracks">
+            <button type="button" class="course-tab" role="tab" id="tab-python" aria-selected="true" data-course="python">Python &amp; Django</button>
+            <button type="button" class="course-tab" role="tab" id="tab-mern" aria-selected="false" data-course="mern">MERN Full-Stack</button>
+            <button type="button" class="course-tab" role="tab" id="tab-java" aria-selected="false" data-course="java">Java Full-Stack</button>
+            <button type="button" class="course-tab" role="tab" id="tab-ai" aria-selected="false" data-course="ai">AI &amp; Data Science</button>
+            <button type="button" class="course-tab" role="tab" id="tab-cyber" aria-selected="false" data-course="cyber">Cybersecurity &amp; Cloud</button>
+          </div>
+
+          <div class="course-grid" role="tabpanel" id="course-panel" aria-labelledby="tab-python">
+            <div>
+              <span class="course-tag" id="course-tag">Practical Studio Track</span>
+              <h3 class="course-headline" id="course-headline">Build fast backends and clean web apps with Python &amp; Django.</h3>
+              <p class="course-outcome" id="course-outcome">
+                Go from core Python fluency to deploying database-backed web apps with authentication, REST APIs, and automated tests you can actually explain.
+              </p>
+
+              <p class="sprint-label">Tap each build sprint to inspect what you ship:</p>
+              <div class="sprint-strip" id="sprint-strip" role="group" aria-label="Course build sprints"></div>
+              <div class="sprint-detail" id="sprint-detail" aria-live="polite"></div>
+
+              <div class="course-actions">
+                <button type="button" class="btn course-cta" id="course-enquire-btn">Request course details</button>
+                <span class="course-note" id="course-note">Flexible college-friendly batch schedules · Mentor code reviews</span>
+              </div>
+            </div>
+
+            <div class="course-art-stage" id="course-art-stage" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 3: Practical Student Mentorship Storytelling (#how-it-works)
+         ================================================================== -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">No mystery zip files. You own every line.</h2>
+          <p class="section-sub">
+            Students fail vivas when someone hands them code they cannot trace. At SYFA, mentors work beside you from blank folder to confident live demo.
+          </p>
+        </div>
+
+        <div class="mentor-grid">
+          <article class="mentor-card mentor-card--1">
+            <div class="mentor-icon mentor-icon--blue" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect x="4" y="4" width="9" height="9" rx="3" fill="currentColor" />
+                <rect x="15" y="4" width="9" height="9" rx="4.5" stroke="currentColor" stroke-width="2.4" />
+                <rect x="4" y="15" width="20" height="9" rx="4" fill="#FFBA08" />
+              </svg>
+            </div>
+            <div>
+              <h3>Co-architect a topic that fits your branch</h3>
+              <p>We map your syllabus, team size, and college review rubric first so your scope feels ambitious yet genuinely achievable before submission week.</p>
+            </div>
+            <span class="mentor-tag">Step 1 · Topic &amp; Blueprint</span>
+          </article>
+
+          <article class="mentor-card mentor-card--2">
+            <div class="mentor-icon mentor-icon--mint" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M9 10L5 14L9 18M19 10L23 14L19 18M16 7L12 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h3>Write, break, and debug side by side</h3>
+              <p>You commit features incrementally with mentor walkthroughs. Every database query, API route, and model decision makes plain sense in your head.</p>
+            </div>
+            <span class="mentor-tag">Step 2 · Hands-On Build</span>
+          </article>
+
+          <article class="mentor-card mentor-card--3">
+            <div class="mentor-icon mentor-icon--marigold" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="2.6" />
+                <path d="M10.5 14.3L13 16.8L18 11.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h3>Rehearse every review before panel day</h3>
+              <p>Walk into Zeroth, First, Second, and Final Viva reviews with clean architecture diagrams, crisp slides, and practiced answers for tough panel questions.</p>
+            </div>
+            <span class="mentor-tag">Step 3 · Viva &amp; Live Demo</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 4: Internships, IPT & Campus Workshops (#internships)
+         ================================================================== -->
+    <section class="section" id="internships">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Internships, IPT &amp; campus bootcamps.</h2>
+          <p class="section-sub">
+            Short-term industrial exposure, multi-week technical internships, and high-energy college workshops designed around real engineering workflows.
+          </p>
+        </div>
+
+        <div class="spread-grid">
+          <!-- Acid Mint Block: In-Plant Training -->
+          <article class="spread-block spread-block--mint">
+            <div>
+              <span class="spread-pill">In-Plant Training (IPT) · 5–15 Days</span>
+              <h3>Step inside a real software workflow during semester breaks.</h3>
+              <p>Ideal for 2nd and 3rd-year B.E./B.Tech, MCA, BCA, and Diploma batches. Students go beyond watching demos — each participant builds a working mini-module using Git, APIs, and clean debugging habits.</p>
+              <ul class="spread-list">
+                <li>Daily hands-on studio lab</li>
+                <li>Working mini-sprint deliverable</li>
+                <li>Attendance &amp; completion docs</li>
+              </ul>
+            </div>
+            <div>
+              <button
+                type="button"
+                class="btn btn-jet"
+                data-prefill-track="In-Plant Training (IPT)"
+                data-prefill-topic="In-Plant Training (5–15 Days)"
+              >
+                Plan an IPT batch
+              </button>
+            </div>
+          </article>
+
+          <!-- Solar Marigold Block: Hands-On Technical Internships -->
+          <article class="spread-block spread-block--marigold">
+            <div>
+              <span class="spread-pill">Technical Internships · 4–8 Weeks</span>
+              <h3>Ship a real portfolio module with weekly code reviews.</h3>
+              <p>Join an active Web, Python, AI/ML, Java, or Cloud track. Work through realistic feature tickets, mentor feedback loops, and a final showcase demo.</p>
+              <ul class="spread-list">
+                <li>Weekly milestone reviews</li>
+                <li>GitHub-ready codebase</li>
+                <li>Practical project evaluation</li>
+              </ul>
+            </div>
+            <div>
+              <button
+                type="button"
+                class="btn btn-jet"
+                data-prefill-track="Technical Internship"
+                data-prefill-topic="Hands-On Technical Internship (4–8 Weeks)"
+              >
+                Apply for an internship
+              </button>
+            </div>
+          </article>
+
+          <!-- Crisp Jet Block: College Campus Workshops -->
+          <article class="spread-block spread-block--jet">
+            <div>
+              <span class="spread-pill">Campus Workshops &amp; Faculty Programs · 1–3 Days</span>
+              <h3>Bring the Kinetic Playground directly to your college lab.</h3>
+              <p>Department associations, placement cells, and faculty coordinators partner with SYFA for intensive hands-on bootcamps where students leave with deployed projects — not just participation slips.</p>
+              <ul class="spread-list">
+                <li>Full-Stack Sprint Lab</li>
+                <li>Applied AI &amp; Prompt Engineering</li>
+                <li>Cybersecurity Capture-the-Flag</li>
+                <li>Cloud &amp; Git Deployment Day</li>
+              </ul>
+            </div>
+
+            <div class="spread-workshop-right">
+              <h4 style="font-size: 1.35rem; line-height: 1.15;">Planning a symposium or department workshop?</h4>
+              <p style="font-size: 0.96rem;">Share your student count, branch, and preferred dates — we’ll propose a tailored hands-on agenda and lab checklist.</p>
+              <button
+                type="button"
+                class="btn btn-marigold"
+                data-prefill-track="College Workshop / Industrial Training"
+                data-prefill-topic="College Campus Workshop / Faculty Program"
+              >
+                Request a campus workshop
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         Section 5: Joyful Student Enquiry Studio + Focused FAQ (#enquire)
+         ================================================================== -->
+    <section class="section" id="enquire">
+      <div class="container">
+        <div class="enquire-shell">
+          <!-- Left Column: Warm Intro + Provisional Contact + Focused FAQ -->
+          <div class="enquire-intro">
+            <h2>Start your build with a mentor.</h2>
+            <p>Tell us your degree, deadline, or curiosity. Whether you need a final-year topic brainstorm or a full course schedule, we’ll reply with a clear next step.</p>
+
+            <div class="provisional-card">
+              <div class="provisional-title">Studio Desk (Provisional Contact Details)</div>
+              <div class="provisional-row">Email: hello@syfa-studio.example</div>
+              <div class="provisional-row">Phone / WhatsApp: +91 00000 00000</div>
+              <div class="provisional-row">Studio Hours: Mon–Sat, 9:30 AM – 6:30 PM</div>
+              <div class="provisional-note">Placeholder contact info for this interactive homepage preview — replace with live studio details at launch.</div>
+            </div>
+
+            <div class="faq-list">
+              <div class="faq-heading">Quick answers for students</div>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Will I actually understand the code for my final viva?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </summary>
+                <div class="faq-body">Yes. Every project is built with guided code walkthroughs, architecture sketches, and mock viva Q&amp;A so you can explain the database, logic, and edge cases yourself.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Do you support individual and team final-year projects?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </summary>
+                <div class="faq-body">Both solo students and teams of 2–4 members are welcome. For teams, we split modules clearly so every member owns and demonstrates a real piece of the system.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Can I bring my own project idea or college IEEE topic?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </summary>
+                <div class="faq-body">Absolutely. The sample builds on this page are starting inspiration — we regularly help students refine custom ideas or adapt approved department topics.</div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>How do timings work alongside college classes?</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </summary>
+                <div class="faq-body">Mentor sessions and course tracks run across weekday evening, weekend, and semester-break slots so you don’t clash with internal exams or lab hours.</div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Right Column: Studio Enquiry Form -->
+          <div class="enquire-form-wrap">
+            <!-- Dynamic Pre-filled Topic Banner -->
+            <div class="topic-banner" id="topic-banner" hidden>
+              <span class="topic-banner-text" id="topic-banner-text">Selected topic</span>
+              <button type="button" class="topic-banner-clear" id="topic-banner-clear">Clear</button>
+            </div>
+
+            <form id="enquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="student-name">Your name</label>
+                  <input id="student-name" name="name" type="text" autocomplete="name" placeholder="Aarav Nair" required aria-describedby="err-name" />
+                  <span class="field-error" id="err-name" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label for="student-email">Email address</label>
+                  <input id="student-email" name="email" type="email" autocomplete="email" placeholder="aarav@college.edu" required aria-describedby="err-email" />
+                  <span class="field-error" id="err-email" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label for="student-phone">Phone or WhatsApp</label>
+                  <input id="student-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required aria-describedby="err-phone" />
+                  <span class="field-error" id="err-phone" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label for="student-degree">Degree &amp; branch</label>
+                  <input id="student-degree" name="degree" type="text" placeholder="B.E. CSE / MCA / BCA / Diploma" required aria-describedby="err-degree" />
+                  <span class="field-error" id="err-degree" role="alert"></span>
+                </div>
+
+                <div class="field field--full">
+                  <label for="student-track">What are you looking for?</label>
+                  <select id="student-track" name="track" required aria-describedby="err-track">
+                    <option value="">Choose a track</option>
+                    <option value="Final-Year Project">Final-Year Project</option>
+                    <option value="Practical Technical Course">Practical Technical Course</option>
+                    <option value="In-Plant Training (IPT)">In-Plant Training (IPT)</option>
+                    <option value="Technical Internship">Technical Internship</option>
+                    <option value="College Workshop / Industrial Training">College Workshop / Industrial Training</option>
+                  </select>
+                  <span class="field-error" id="err-track" role="alert"></span>
+                </div>
+
+                <div class="field field--full">
+                  <label for="student-message">Project idea, course interest, or review timeline</label>
+                  <textarea id="student-message" name="message" placeholder="Tell us what you want to build, your team size, or when your Zeroth review is coming up..." required aria-describedby="err-message"></textarea>
+                  <span class="field-error" id="err-message" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-ultramarine">Send my enquiry</button>
+                <span class="form-honesty">Local prototype preview — validates and confirms directly in your browser.</span>
+              </div>
+            </form>
+
+            <!-- Local Prototype Preview Success State -->
+            <div class="enquiry-success" id="enquiry-success" hidden tabindex="-1">
+              <h3>Enquiry preview captured!</h3>
+              <p>In the live SYFA launch, this request routes straight to a studio mentor. Here is the local preview of what you entered:</p>
+              <div class="enquiry-summary" id="enquiry-summary"></div>
+              <div>
+                <button type="button" class="btn btn-jet" id="enquiry-reset">Send another enquiry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Bold Pop-Modernist Oversized Graphic Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-tagline">
+          SYFA — A hands-on software project &amp; IT training collective built for curious students who want to ship real work.
+        </p>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a class="footer-link" href="#projects">Projects</a>
+          <a class="footer-link" href="#courses">Courses</a>
+          <a class="footer-link" href="#internships">Internships &amp; IPT</a>
+          <a class="footer-link" href="#how-it-works">Mentorship</a>
+          <a class="footer-link" href="#enquire">Enquire</a>
+          <a class="footer-link" href="#top">Back to top</a>
+        </nav>
+      </div>
+
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <div class="footer-giant">
+          <span>SYFA</span>
+          <span class="footer-giant-dot"></span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>SYFA Studio · Interactive Homepage Prototype (Direction 2: Kinetic Playground)</span>
+        <span>Representative student builds &amp; provisional studio contact details shown for preview.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Visual Project Storyboard Modal (Progressive Disclosure)
+       ==================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-sheet">
+      <div class="modal-header modal-header--ultramarine" id="modal-header">
+        <div>
+          <span class="modal-cat" id="modal-cat">Category</span>
+          <h3 class="modal-title" id="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Project details sections">
+        <button type="button" class="modal-tab" role="tab" id="mtab-overview" aria-selected="true" aria-controls="mpanel-overview" data-modal-tab="overview">Visual Overview</button>
+        <button type="button" class="modal-tab" role="tab" id="mtab-hood" aria-selected="false" aria-controls="mpanel-hood" data-modal-tab="hood">Under the Hood</button>
+        <button type="button" class="modal-tab" role="tab" id="mtab-reviews" aria-selected="false" aria-controls="mpanel-reviews" data-modal-tab="reviews">College Review Ready</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-panel" id="mpanel-overview" role="tabpanel" aria-labelledby="mtab-overview"></div>
+        <div class="modal-panel" id="mpanel-hood" role="tabpanel" aria-labelledby="mtab-hood" hidden></div>
+        <div class="modal-panel" id="mpanel-reviews" role="tabpanel" aria-labelledby="mtab-reviews" hidden></div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-footer-note">Representative student build · Scope customizable to your syllabus</span>
+        <button type="button" class="btn btn-ultramarine" id="modal-build-cta">Build this with a mentor</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

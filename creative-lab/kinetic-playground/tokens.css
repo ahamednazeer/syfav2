@@ -1,0 +1,113 @@
+/* ==========================================================================
+   SYFA — Kinetic Playground Design Tokens
+   Three-Layer Architecture: Primitives -> Semantics -> Components
+   WCAG AA Verified Color-Block Pairings
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     Layer 1: Primitives (Raw Palette, Typography, Spacing, Motion)
+     ------------------------------------------------------------------------ */
+  --p-chalk: #ffffff;
+  --p-alabaster: #f6f5f0;
+  --p-alabaster-deep: #eceae1;
+  --p-jet: #111111;
+  --p-ink-soft: #464644;
+  --p-ink-muted: #62625e;
+
+  /* Curated Saturated Museum-Store Color-Blocks */
+  --p-ultramarine: #2451ff;      /* WCAG AA with #FFFFFF: 5.68:1 */
+  --p-ultramarine-deep: #183dd1; /* WCAG AAA with #FFFFFF: 7.55:1 */
+  --p-mint: #00c882;             /* WCAG AAA with #111111: 8.62:1 */
+  --p-mint-soft: #aef5d8;
+  --p-marigold: #ffba08;         /* WCAG AAA with #111111: 11.04:1 */
+  --p-marigold-soft: #ffe59e;
+  --p-coral: #ff4d5e;            /* WCAG AA with #111111: 5.82:1 */
+  --p-coral-deep: #d92638;       /* WCAG AA with #FFFFFF: 4.91:1 */
+  --p-coral-error: #bf1b2c;      /* WCAG AA on #F6F5F0: 5.95:1 */
+  --p-iris: #7c4dff;             /* WCAG AA with #FFFFFF: 4.81:1 */
+  --p-iris-deep: #5e2ee6;        /* WCAG AAA with #FFFFFF: 7.02:1 */
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-hero: clamp(3rem, 7.6vw, 6.4rem);
+  --text-h2: clamp(2.15rem, 4.6vw, 3.85rem);
+  --text-h3: clamp(1.4rem, 2.3vw, 2rem);
+  --text-lead: clamp(1.08rem, 1.45vw, 1.3rem);
+  --text-body: 1.0625rem; /* 17px */
+  --text-sm: 0.9375rem;
+  --text-xs: 0.84rem;
+
+  /* Radii */
+  --radius-pill: 9999px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 32px;
+  --radius-xl: 40px;
+
+  /* Spacing Scale */
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6.5rem;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 320ms;
+  --dur-slow: 520ms;
+
+  /* Shadows (Crisp Studio Tactile, Zero Muddy Blurs) */
+  --shadow-island: 0 10px 30px rgba(17, 17, 17, 0.08), 0 1px 2px rgba(17, 17, 17, 0.06);
+  --shadow-card-hover: 0 22px 44px rgba(17, 17, 17, 0.14);
+  --shadow-modal: 0 32px 80px rgba(17, 17, 17, 0.28);
+
+  /* ------------------------------------------------------------------------
+     Layer 2: Semantics (Surfaces, Inks, Borders, Interactive States)
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--p-chalk);
+  --bg-surface: var(--p-alabaster);
+  --bg-surface-strong: var(--p-alabaster-deep);
+  --ink-primary: var(--p-jet);
+  --ink-secondary: var(--p-ink-soft);
+  --ink-muted: var(--p-ink-muted);
+  --ink-on-dark: var(--p-chalk);
+
+  --border-hairline: rgba(17, 17, 17, 0.1);
+  --border-strong: rgba(17, 17, 17, 0.2);
+  --focus-ring: var(--p-ultramarine);
+  --focus-ring-light: var(--p-marigold);
+
+  /* Dynamic Course Playground Semantic Palette (updated by JS on tab switch) */
+  --course-bg: var(--p-ultramarine);
+  --course-ink: var(--p-chalk);
+  --course-ink-soft: rgba(255, 255, 255, 0.88);
+  --course-surface: rgba(255, 255, 255, 0.14);
+  --course-surface-active: #ffffff;
+  --course-surface-active-ink: #111111;
+  --course-border: rgba(255, 255, 255, 0.24);
+  --course-cta-bg: var(--p-marigold);
+  --course-cta-ink: var(--p-jet);
+  --course-pill-bg: rgba(17, 17, 17, 0.26);
+  --course-pill-ink: var(--p-chalk);
+
+  /* ------------------------------------------------------------------------
+     Layer 3: Components
+     ------------------------------------------------------------------------ */
+  --container-max: 1320px;
+  --container-pad: clamp(1.125rem, 3.2vw, 2.75rem);
+  --nav-offset: 96px;
+  --touch-min: 44px;
+  --poster-radius: 30px;
+  --stage-radius: 32px;
+}

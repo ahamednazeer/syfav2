@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYFA — Software Project &amp; Technical Training Studio</title>
+  <meta
+    name="description"
+    content="SYFA is a hands-on IT training and software project studio where CS &amp; IT students build final-year projects, ship practical courses, and complete mentored internships."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================================
+       1. LUSION MINIMAL 2-PILL HEADER
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="#top" aria-label="SYFA Studio home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SYFA</span>
+      </a>
+
+      <div class="header-pills">
+        <a
+          class="pill-btn pill-btn--obsidian"
+          href="#enquire"
+          data-prefill-track="Final-Year Project"
+          data-prefill-label="Start a New Student Project"
+        >
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>Start a Project</span>
+        </a>
+
+        <button
+          type="button"
+          class="pill-btn pill-btn--white"
+          id="menu-open-btn"
+          aria-expanded="false"
+          aria-controls="studio-menu"
+        >
+          <span>Menu</span>
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       FULL-SCREEN OBSIDIAN THEATRICAL MENU OVERLAY
+       ====================================================================== -->
+  <div
+    class="theater-overlay"
+    id="studio-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="overlay-menu-title"
+    hidden
+  >
+    <div class="overlay-topbar">
+      <span class="overlay-brand" id="overlay-menu-title">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SYFA Studio</span>
+      </span>
+
+      <button
+        type="button"
+        class="overlay-close-btn"
+        id="menu-close-btn"
+        aria-label="Close navigation menu"
+      >
+        <span>Close</span>
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="overlay-body">
+      <nav aria-label="Primary studio navigation">
+        <ul class="overlay-nav-list">
+          <li>
+            <a class="overlay-nav-link is-active" href="#projects" data-menu-preview="projects">
+              <span class="overlay-nav-index">01</span>
+              <span class="overlay-nav-label">Projects</span>
+            </a>
+          </li>
+          <li>
+            <a class="overlay-nav-link" href="#courses" data-menu-preview="courses">
+              <span class="overlay-nav-index">02</span>
+              <span class="overlay-nav-label">Courses</span>
+            </a>
+          </li>
+          <li>
+            <a class="overlay-nav-link" href="#internships" data-menu-preview="internships">
+              <span class="overlay-nav-index">03</span>
+              <span class="overlay-nav-label">Internships</span>
+            </a>
+          </li>
+          <li>
+            <a class="overlay-nav-link" href="#mentorship" data-menu-preview="mentorship">
+              <span class="overlay-nav-index">04</span>
+              <span class="overlay-nav-label">Mentorship</span>
+            </a>
+          </li>
+          <li>
+            <a class="overlay-nav-link" href="#enquire" data-menu-preview="enquire">
+              <span class="overlay-nav-index">05</span>
+              <span class="overlay-nav-label">Start a Project</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <aside class="overlay-preview-stage" aria-live="polite">
+        <div class="overlay-preview-frame">
+          <div class="overlay-preview-visual" id="overlay-preview-visual"></div>
+        </div>
+        <div class="overlay-preview-meta">
+          <span class="overlay-preview-kicker" id="overlay-preview-kicker">Featured Exhibition</span>
+          <p class="overlay-preview-caption" id="overlay-preview-caption">
+            Explore representative student capstones engineered from zeroth review through final viva.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="overlay-footer">
+      <span>Final-Year Projects &middot; Practical Courses &middot; Internships &amp; IPT</span>
+      <span>Press Esc to return to stage</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+  <main id="main-content">
+    <!-- ====================================================================
+         2. HERO COMPOSITION — LUSION FRAMED ROUNDED CINEMA OBSIDIAN STAGE
+         ==================================================================== -->
+    <section class="hero-gallery-frame" aria-label="Studio introduction">
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-art-layer" aria-hidden="true">
+          <img
+            class="hero-art-img"
+            src="../assets/art-glass-sculpture.jpg"
+            alt=""
+            width="1408"
+            height="768"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <canvas class="hero-canvas" id="stage-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-top-row">
+          <span class="hero-whisper">
+            <span class="hero-whisper-dot" aria-hidden="true"></span>
+            <span>SYFA &mdash; Software Project &amp; Training Studio</span>
+          </span>
+          <span class="crosshair" aria-hidden="true">+</span>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <h1 class="hero-headline">
+            Where students build technology that <span class="hero-headline-accent">feels alive.</span>
+          </h1>
+
+          <div class="hero-right-col">
+            <p class="hero-subcopy">
+              Final-year CS &amp; IT software projects, practical technical courses, and mentored internships built line by line—so you understand everything you ship.
+            </p>
+            <div class="hero-actions">
+              <a class="pill-btn pill-btn--luminous" href="#projects">
+                <span>Explore Featured Builds</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-lower-edge">
+          <span class="crosshair" aria-hidden="true">+</span>
+          <div class="hero-edge-disciplines">
+            <span>Final-Year Projects</span>
+            <span>Practical Courses</span>
+            <span>Internships &amp; IPT</span>
+            <span>Campus Workshops</span>
+          </div>
+          <span class="crosshair" aria-hidden="true">+</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. PROJECT DISCOVERY (#projects) — COOL ICE GALLERY CANVAS
+         ==================================================================== -->
+    <section class="gallery-section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow">Representative Student Builds</span>
+            <h2 class="section-title" id="projects-heading">Selected Works</h2>
+          </div>
+          <p class="section-lead">
+            Representative final-year capstones illustrating the engineering depth, clean architecture, and review-by-review mentorship you build with at SYFA. Click any piece to inspect its blueprint.
+          </p>
+        </div>
+
+        <div class="projects-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter projects by domain" id="domain-filters">
+            <button type="button" class="filter-pill is-active" data-domain="All" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="filter-pill" data-domain="AI & Vision" aria-pressed="false">
+              AI &amp; Vision
+            </button>
+            <button type="button" class="filter-pill" data-domain="Full-Stack" aria-pressed="false">
+              Full-Stack
+            </button>
+            <button type="button" class="filter-pill" data-domain="Cybersecurity" aria-pressed="false">
+              Cybersecurity
+            </button>
+            <button type="button" class="filter-pill" data-domain="IoT & Cloud" aria-pressed="false">
+              IoT &amp; Cloud
+            </button>
+          </div>
+
+          <div class="view-switcher" role="group" aria-label="Switch project display mode">
+            <button
+              type="button"
+              class="view-switch-btn is-active"
+              id="view-exhibition-btn"
+              data-view="exhibition"
+              aria-pressed="true"
+            >
+              Exhibition View
+            </button>
+            <button
+              type="button"
+              class="view-switch-btn"
+              id="view-index-btn"
+              data-view="index"
+              aria-pressed="false"
+            >
+              Index View
+            </button>
+          </div>
+        </div>
+
+        <!-- Exhibition View (Default — Borderless Expansive Art Tiles) -->
+        <div class="exhibition-grid" id="exhibition-grid" aria-live="polite"></div>
+
+        <!-- Index View (Giant Syne Hover-Index + Sticky Visual Preview) -->
+        <div class="index-view-layout is-hidden" id="index-view-layout" aria-live="polite">
+          <div class="index-rows" id="index-rows"></div>
+
+          <aside class="index-preview-sticky" aria-label="Selected index artwork preview">
+            <div class="index-preview-frame" id="index-preview-frame"></div>
+            <div class="index-preview-caption">
+              <span class="index-preview-tag" id="index-preview-tag"></span>
+              <p class="index-preview-hook" id="index-preview-hook"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. FULL-BLEED OBSIDIAN THEATER BAND (#courses) — PRACTICAL COURSES
+         ==================================================================== -->
+    <section class="cinema-band theme-cinema" id="courses" aria-labelledby="courses-heading">
+      <div class="cinema-ribbon-divider" aria-hidden="true"></div>
+      <div class="cinema-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container cinema-content">
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow">Practical Technical Courses</span>
+            <h2 class="section-title" id="courses-heading">Hands-on courses built around shipping.</h2>
+          </div>
+          <p class="section-lead">
+            Learn by writing, debugging, and deploying working software with studio mentors who review your code—never passive slide decks. Select a track to inspect what you build.
+          </p>
+        </div>
+
+        <div class="courses-stage-grid">
+          <div class="course-cards-grid" id="course-cards-grid" role="tablist" aria-label="Technical course tracks"></div>
+
+          <aside
+            class="course-preview-panel"
+            id="course-preview-panel"
+            role="tabpanel"
+            aria-live="polite"
+          >
+            <div class="course-preview-art" id="course-preview-art"></div>
+            <div class="course-preview-body">
+              <div>
+                <span class="course-preview-kicker" id="course-preview-kicker">What You Build</span>
+                <h3 class="course-preview-heading" id="course-preview-heading"></h3>
+              </div>
+              <p class="course-preview-summary" id="course-preview-summary"></p>
+              <div class="sheet-stack-chips" id="course-preview-tools"></div>
+              <ul class="course-builds-list" id="course-builds-list"></ul>
+
+              <div class="course-preview-footer">
+                <span class="course-audience-note" id="course-audience-note"></span>
+                <button type="button" class="pill-btn pill-btn--cobalt" id="course-cta-btn">
+                  <span>Request course details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. COOL ICE GALLERY RETURN (#internships & #mentorship)
+         ==================================================================== -->
+    <section class="gallery-section" id="internships" aria-labelledby="internships-heading">
+      <div class="container">
+        <div class="internships-grid">
+          <div class="internships-sticky">
+            <span class="eyebrow">Internships, IPT &amp; Campus Programs</span>
+            <h2 class="section-title" id="internships-heading">
+              Beyond the classroom. Into the build studio.
+            </h2>
+            <p class="section-lead">
+              Whether you are completing mandatory college industrial training, pursuing a semester internship, or coordinating a department workshop, every SYFA program centers on real engineering habits.
+            </p>
+            <div class="internships-plate">
+              <img
+                src="../assets/art-isometric-system.jpg"
+                alt="Architectural isometric diagram illustrating layered software engineering modules"
+                width="1408"
+                height="768"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="program-stack">
+            <article class="program-card">
+              <div class="program-meta">
+                <span class="program-tag">Student Track</span>
+                <span class="program-num">01</span>
+              </div>
+              <h3 class="program-title">Hands-On Technical Internships</h3>
+              <p class="program-desc">
+                Work inside structured weekly build sprints across Full-Stack Web, Applied AI, Cybersecurity, or Cloud. Practice Git pull requests, issue tracking, code reviews, and ship a tangible project artifact you can walk recruiters through with clarity.
+              </p>
+              <button
+                type="button"
+                class="program-action-btn"
+                data-prefill-track="Technical Internship"
+                data-prefill-label="Hands-On Technical Internship"
+              >
+                <span>Inquire about internships</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+
+            <article class="program-card">
+              <div class="program-meta">
+                <span class="program-tag">College Batches</span>
+                <span class="program-num">02</span>
+              </div>
+              <h3 class="program-title">In-Plant Training (IPT)</h3>
+              <p class="program-desc">
+                Focused short-duration industrial training designed for undergraduate CS, IT, and engineering batches. Students move past theory into live architecture walkthroughs, debugging labs, and a working mini-system built during the training window.
+              </p>
+              <button
+                type="button"
+                class="program-action-btn"
+                data-prefill-track="In-Plant Training (IPT)"
+                data-prefill-label="In-Plant Training (IPT) Batch"
+              >
+                <span>Plan an IPT schedule</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+
+            <article class="program-card">
+              <div class="program-meta">
+                <span class="program-tag">Department Collaborations</span>
+                <span class="program-num">03</span>
+              </div>
+              <h3 class="program-title">Campus Workshops for Colleges</h3>
+              <p class="program-desc">
+                Practical half-day or multi-day workshops hosted for college departments and student clubs—covering modern web engineering, practical AI workflows, secure coding, or project architecture before final-year synopsis season begins.
+              </p>
+              <button
+                type="button"
+                class="program-action-btn"
+                data-prefill-track="College Workshop"
+                data-prefill-label="Campus Technical Workshop"
+              >
+                <span>Invite SYFA to campus</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Part B: Line-by-Line Student Ownership -->
+        <div class="mentorship-block" id="mentorship" aria-labelledby="mentorship-heading">
+          <div class="section-header-split">
+            <div>
+              <span class="eyebrow">Mentorship Philosophy</span>
+              <h2 class="section-title" id="mentorship-heading">Line-by-line student ownership.</h2>
+            </div>
+            <p class="section-lead">
+              A great final-year project is never a mystery zip file handed over the night before review. We mentor you to build, trace, and defend every layer yourself.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <span class="pillar-index">01</span>
+              <h3 class="pillar-title">Built With You, Never Handed Over</h3>
+              <p class="pillar-copy">
+                Every repository starts clean on your own laptop. You write modules alongside your mentor so you always know why each file exists.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-index">02</span>
+              <h3 class="pillar-title">Aligned to College Review Milestones</h3>
+              <p class="pillar-copy">
+                Work progresses naturally across Zeroth synopsis, First design review, Second functional review, and Final Viva presentation.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-index">03</span>
+              <h3 class="pillar-title">Live Code &amp; Viva Confidence</h3>
+              <p class="pillar-copy">
+                Guided mock defense rehearsals prepare you to explain schema choices, algorithm trade-offs, and live demo changes without memorizing scripts.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-index">04</span>
+              <h3 class="pillar-title">Clean Modern Engineering Habits</h3>
+              <p class="pillar-copy">
+                From Git commit hygiene to environment setup and crisp documentation, you graduate with habits that carry directly into engineering roles.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. STUDIO CONSULTATION & ENQUIRY (#enquire) + MINIMAL FAQ
+         ==================================================================== -->
+    <section class="enquire-section" id="enquire" aria-labelledby="enquire-heading">
+      <div class="container">
+        <div class="enquire-grid">
+          <div class="enquire-copy-col">
+            <span class="eyebrow">Studio Consultation</span>
+            <h2 class="section-title" id="enquire-heading">
+              Let&rsquo;s build something worth defending.
+            </h2>
+            <p class="section-lead">
+              Share your branch, academic timeline, or the course track you are exploring. We will outline a realistic build plan, tech stack fit, and review schedule tailored to your semester.
+            </p>
+
+            <div class="provisional-card">
+              <span class="provisional-label">Provisional Studio Contact</span>
+              <ul class="provisional-list">
+                <li><strong>Studio Desk:</strong> hello@syfa-studio.example</li>
+                <li><strong>Phone / WhatsApp:</strong> +91 90000 00000</li>
+                <li><strong>Studio Hours:</strong> Monday &ndash; Saturday, 10:00 AM &ndash; 7:00 PM IST</li>
+              </ul>
+              <p class="provisional-disclaimer">
+                Note: Contact details above are provisional placeholders for this interactive studio prototype and will be replaced with verified SYFA details at launch.
+              </p>
+            </div>
+          </div>
+
+          <div class="enquire-form-card">
+            <!-- Active Pre-filled Context Banner -->
+            <div class="prefill-banner is-hidden" id="prefill-banner" role="status" aria-live="polite">
+              <div class="prefill-text">
+                <span class="prefill-kicker">Selected Studio Context</span>
+                <span class="prefill-value" id="prefill-value"></span>
+              </div>
+              <button
+                type="button"
+                class="prefill-clear-btn"
+                id="prefill-clear-btn"
+                aria-label="Clear pre-filled selection"
+              >
+                &times;
+              </button>
+            </div>
+
+            <form id="enquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field" data-field="studentName">
+                  <label class="form-label" for="student-name">
+                    Full Name <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="student-name"
+                    name="studentName"
+                    autocomplete="name"
+                    placeholder="e.g., Ananya Krishnan"
+                    required
+                    aria-describedby="error-studentName"
+                  />
+                  <span class="field-error" id="error-studentName" role="alert"></span>
+                </div>
+
+                <div class="form-field" data-field="studentEmail">
+                  <label class="form-label" for="student-email">
+                    Email Address <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="form-input"
+                    type="email"
+                    id="student-email"
+                    name="studentEmail"
+                    autocomplete="email"
+                    placeholder="you@college.edu"
+                    required
+                    aria-describedby="error-studentEmail"
+                  />
+                  <span class="field-error" id="error-studentEmail" role="alert"></span>
+                </div>
+
+                <div class="form-field" data-field="studentPhone">
+                  <label class="form-label" for="student-phone">
+                    Phone / WhatsApp <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="form-input"
+                    type="tel"
+                    id="student-phone"
+                    name="studentPhone"
+                    autocomplete="tel"
+                    placeholder="+91 98XXX XXXXX"
+                    required
+                    aria-describedby="error-studentPhone"
+                  />
+                  <span class="field-error" id="error-studentPhone" role="alert"></span>
+                </div>
+
+                <div class="form-field" data-field="studentBranch">
+                  <label class="form-label" for="student-branch">
+                    Degree &amp; Branch <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="student-branch"
+                    name="studentBranch"
+                    placeholder="e.g., B.E. CSE · Final Year"
+                    required
+                    aria-describedby="error-studentBranch"
+                  />
+                  <span class="field-error" id="error-studentBranch" role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--full" data-field="interestTrack">
+                  <label class="form-label" for="interest-track">
+                    Program Track <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    class="form-select"
+                    id="interest-track"
+                    name="interestTrack"
+                    required
+                    aria-describedby="error-interestTrack"
+                  >
+                    <option value="">Choose what you are looking for...</option>
+                    <option value="Final-Year Project">Final-Year CS/IT Project</option>
+                    <option value="Practical Technical Course">Practical Technical Course</option>
+                    <option value="Technical Internship">Hands-On Technical Internship</option>
+                    <option value="In-Plant Training (IPT)">In-Plant Training (IPT)</option>
+                    <option value="College Workshop">Campus Workshop for Colleges</option>
+                  </select>
+                  <span class="field-error" id="error-interestTrack" role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--full" data-field="projectGoals">
+                  <label class="form-label" for="project-goals">
+                    Project Idea, Course Goals or Review Timeline
+                  </label>
+                  <textarea
+                    class="form-textarea"
+                    id="project-goals"
+                    name="projectGoals"
+                    placeholder="Tell us about your team size, college review dates, or preferred technology stack..."
+                  ></textarea>
+                  <span class="field-error" id="error-projectGoals" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <p class="form-honest-note">
+                  Interactive prototype preview: validates locally and prepares a clean enquiry receipt without sending data to a live server.
+                </p>
+                <button type="submit" class="pill-btn pill-btn--cobalt">
+                  <span>Generate Enquiry Preview</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Local Prototype Preview Receipt -->
+            <div class="receipt-card is-hidden" id="enquiry-receipt" tabindex="-1" aria-live="polite">
+              <span class="receipt-badge">Local Preview Ready</span>
+              <h3 class="receipt-title">Your studio enquiry summary is prepared.</h3>
+              <p class="receipt-notice">
+                <strong>Prototype Preview Notice:</strong> This homepage runs completely locally—no personal information has been transmitted over the network. You can copy this formatted summary below or edit your details.
+              </p>
+
+              <dl class="receipt-summary-list" id="receipt-summary-list"></dl>
+
+              <div class="receipt-actions">
+                <button type="button" class="pill-btn pill-btn--obsidian" id="copy-receipt-btn">
+                  <span>Copy Summary</span>
+                </button>
+                <button type="button" class="pill-btn pill-btn--white" id="edit-enquiry-btn">
+                  <span>Edit Details</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal 4-Question FAQ -->
+        <div class="faq-block" id="faq" aria-labelledby="faq-heading">
+          <div>
+            <span class="eyebrow">Common Questions</span>
+            <h2 class="section-title" id="faq-heading">Clear answers before you begin.</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>How does final-year project mentorship align with college reviews?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer">
+                We structure your build around the four academic checkpoints most engineering colleges use: Zeroth review synopsis &amp; problem approval, First review architecture &amp; base prototype, Second review functional integration, and Final Viva deployment with mock Q&amp;A rehearsal.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Will I understand and run the full codebase on my own laptop?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer">
+                Yes—that is the core principle at SYFA. You set up the environment locally, write modules step by step with mentor code reviews, and rehearse explaining data flows, database schemas, and live edits before your panel evaluation.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Can we customize a project topic for specific university guidelines?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer">
+                Absolutely. The works exhibited on this page are representative blueprints. Every student or team can adapt the domain, dataset, architecture, or documentation format to match department faculty expectations.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Can courses, internships, or IPT fit alongside regular college timetables?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer">
+                Yes. Practical courses, semester internships, and short-duration In-Plant Training batches are planned around student lecture hours, weekend lab sessions, or college vacation windows depending on your batch needs.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       MONUMENTAL DARK CINEMA FOOTER
+       ====================================================================== -->
+  <div class="footer-frame">
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <span class="eyebrow">SYFA Creative Tech &amp; Training</span>
+          <p class="footer-tagline" style="margin-top: 14px;">
+            Built for students who want to ship real software.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a class="footer-link" href="#projects">Projects</a>
+          <a class="footer-link" href="#courses">Courses</a>
+          <a class="footer-link" href="#internships">Internships &amp; IPT</a>
+          <a class="footer-link" href="#mentorship">Mentorship</a>
+          <a class="footer-link" href="#enquire">Start a Project</a>
+        </nav>
+      </div>
+
+      <div class="footer-monument" aria-hidden="true">SYFA</div>
+
+      <div class="footer-bottom">
+        <span>SYFA Studio &mdash; Velvet Stage Interactive Concept Prototype</span>
+        <span>Representative student builds &amp; provisional contact placeholders</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       CINEMATIC SLIDE-OVER PROJECT DETAIL SHEET
+       ====================================================================== -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+
+  <aside
+    class="detail-sheet"
+    id="project-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sheet-title"
+    hidden
+  >
+    <div class="sheet-header">
+      <span class="sheet-domain-pill" id="sheet-domain"></span>
+      <button
+        type="button"
+        class="sheet-close-btn"
+        id="sheet-close-btn"
+        aria-label="Close project blueprint"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="sheet-scroll" id="sheet-scroll">
+      <div class="sheet-visual" id="sheet-visual"></div>
+
+      <div class="sheet-title-block">
+        <span class="sheet-subtitle-note">Representative Capstone Blueprint</span>
+        <h2 class="sheet-title" id="sheet-title"></h2>
+        <p class="sheet-hook" id="sheet-hook"></p>
+      </div>
+
+      <div class="sheet-tabs" role="tablist" aria-label="Project blueprint sections">
+        <button
+          type="button"
+          class="sheet-tab-btn is-active"
+          role="tab"
+          id="tab-brief"
+          aria-selected="true"
+          aria-controls="panel-brief"
+          data-sheet-tab="brief"
+        >
+          Visual Brief
+        </button>
+        <button
+          type="button"
+          class="sheet-tab-btn"
+          role="tab"
+          id="tab-architecture"
+          aria-selected="false"
+          aria-controls="panel-architecture"
+          data-sheet-tab="architecture"
+        >
+          Architecture &amp; Stack
+        </button>
+        <button
+          type="button"
+          class="sheet-tab-btn"
+          role="tab"
+          id="tab-reviews"
+          aria-selected="false"
+          aria-controls="panel-reviews"
+          data-sheet-tab="reviews"
+        >
+          4 College Reviews
+        </button>
+      </div>
+
+      <div class="sheet-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief"></div>
+      <div class="sheet-panel is-hidden" id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture"></div>
+      <div class="sheet-panel is-hidden" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews"></div>
+    </div>
+
+    <div class="sheet-footer">
+      <p class="sheet-footer-note">
+        Customizable to your department guidelines &amp; team size.
+      </p>
+      <button type="button" class="pill-btn pill-btn--cobalt" id="sheet-launch-btn">
+        <span>Launch a build like this</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </aside>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

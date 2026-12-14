@@ -1,0 +1,139 @@
+/* ==========================================================================
+   SYFA — Lumen Atelier · Design Token Architecture
+   Three-layer system: Primitive -> Semantic -> Component
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1 · PRIMITIVE TOKENS
+     ------------------------------------------------------------------------ */
+  /* Neutrals & Sunlit Paper Palette */
+  --p-paper-50: #FAF7F2;
+  --p-paper-100: #F1ECE3;
+  --p-paper-200: #E7E0D5;
+  --p-paper-300: #D8CFC0;
+  --p-white: #FFFFFF;
+
+  /* Espresso & Warm Stone Inks */
+  --p-espresso-950: #181614;
+  --p-espresso-800: #2C2824;
+  --p-stone-600: #5A544C;
+  --p-stone-500: #70695F;
+
+  /* Studio Botanical & Curated Illustration Accents */
+  --p-emerald-600: #14804A;
+  --p-emerald-700: #0F663A;
+  --p-emerald-800: #0B4D2B;
+  --p-sage-100: #DCFCE7;
+  --p-sage-200: #BBF7D0;
+
+  --p-apricot-500: #F59E0B;
+  --p-apricot-100: #FEF3C7;
+  --p-apricot-800: #92400E;
+
+  --p-cobalt-600: #2563EB;
+  --p-cobalt-100: #DBEAFE;
+  --p-cobalt-800: #1E40AF;
+
+  --p-periwinkle-100: #EDE9FE;
+  --p-periwinkle-700: #5B21B6;
+
+  --p-coral-600: #C84B31;
+  --p-coral-100: #FDECE8;
+
+  /* Typography Primitives */
+  --p-font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --p-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii Primitives */
+  --p-radius-sm: 10px;
+  --p-radius-md: 16px;
+  --p-radius-lg: 24px;
+  --p-radius-xl: 32px;
+  --p-radius-pill: 999px;
+
+  /* Shadow Primitives (Warm Espresso-Tinted, Never Cold Black) */
+  --p-shadow-xs: 0 2px 8px rgba(24, 22, 20, 0.04);
+  --p-shadow-sm: 0 6px 20px rgba(24, 22, 20, 0.06), 0 1px 2px rgba(24, 22, 20, 0.04);
+  --p-shadow-md: 0 16px 40px rgba(24, 22, 20, 0.08), 0 3px 10px rgba(24, 22, 20, 0.04);
+  --p-shadow-lg: 0 28px 64px rgba(24, 22, 20, 0.13), 0 6px 18px rgba(24, 22, 20, 0.06);
+  --p-shadow-drawer: -18px 0 60px rgba(24, 22, 20, 0.16);
+
+  /* Motion Primitives */
+  --p-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --p-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --p-dur-fast: 180ms;
+  --p-dur-med: 320ms;
+  --p-dur-slow: 520ms;
+
+  /* Spacing Scale */
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-5: 20px;
+  --p-space-6: 24px;
+  --p-space-8: 32px;
+  --p-space-9: 36px;
+  --p-space-12: 48px;
+  --p-space-16: 64px;
+  --p-space-20: 80px;
+  --p-space-24: 96px;
+  --p-space-32: 128px;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2 · SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--p-paper-50);
+  --bg-band: var(--p-paper-100);
+  --bg-surface: var(--p-white);
+  --bg-surface-tinted: #FBF9F5;
+
+  --ink-primary: var(--p-espresso-950);
+  --ink-secondary: var(--p-stone-600);
+  --ink-muted: var(--p-stone-500);
+  --ink-on-accent: var(--p-white);
+
+  --accent-primary: var(--p-emerald-600);
+  --accent-primary-hover: var(--p-emerald-700);
+  --accent-primary-soft: var(--p-sage-100);
+  --accent-primary-ink: var(--p-emerald-800);
+
+  --border-subtle: var(--p-paper-200);
+  --border-strong: var(--p-paper-300);
+  --border-ink: var(--p-espresso-950);
+
+  --status-error: #B91C1C;
+  --status-error-bg: #FEF2F2;
+  --status-success: var(--p-emerald-700);
+  --status-success-bg: var(--p-sage-100);
+
+  --focus-ring: 0 0 0 3px rgba(20, 128, 74, 0.35);
+
+  /* Layout Semantic Scale */
+  --container-max: 1240px;
+  --container-narrow: 920px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-py: clamp(80px, 9.5vw, 132px);
+
+  /* ------------------------------------------------------------------------
+     LAYER 3 · COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --nav-max-width: 1080px;
+  --nav-height: 64px;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-border: var(--border-subtle);
+  --nav-shadow: var(--p-shadow-sm);
+
+  --btn-min-h: 48px;
+  --btn-radius: var(--p-radius-pill);
+
+  --fan-card-w: clamp(190px, 16.5vw, 228px);
+  --fan-card-radius: var(--p-radius-lg);
+
+  --project-tile-radius: 26px;
+  --course-stage-radius: var(--p-radius-xl);
+
+  --drawer-width: min(620px, 100vw);
+  --drawer-bg: var(--bg-surface);
+}

@@ -1,0 +1,149 @@
+/* ==========================================================================
+   SYFA — Velvet Stage Design Tokens
+   Three-Layer Architecture: Primitive -> Semantic -> Component
+   Palette: Cool Ice Gallery (#EEF0F6) <-> Pure Cinema Obsidian (#0A0B0F)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS
+     ------------------------------------------------------------------------ */
+  /* Cool Ice Gallery Neutrals */
+  --p-ice-0: #ffffff;
+  --p-ice-50: #f7f8fc;
+  --p-ice-100: #eef0f6;
+  --p-ice-200: #e2e6f0;
+  --p-ice-300: #cfd5e4;
+
+  /* Ink & Slate Neutrals (Light Canvas Text) */
+  --p-ink-950: #0b0d14;
+  --p-ink-800: #1e2333;
+  --p-slate-600: #4d5466;
+  --p-slate-500: #5c6478;
+
+  /* Cinema Obsidian Neutrals (Dark Theater Canvas) */
+  --p-obsidian-950: #0a0b0f;
+  --p-obsidian-900: #10121a;
+  --p-obsidian-850: #141720;
+  --p-obsidian-800: #1b1f2c;
+  --p-obsidian-700: #272d3f;
+
+  /* Chalk & Mist Neutrals (Dark Canvas Text — WCAG AA verified) */
+  --p-chalk-50: #ffffff;
+  --p-chalk-100: #f4f6fa;
+  --p-mist-300: #a9b2c3;
+  --p-mist-400: #8c96ab;
+
+  /* Signature Studio Accents */
+  --p-cobalt-600: #1f3ee0;
+  --p-cobalt-500: #2b4eff;
+  --p-cobalt-400: #5372ff;
+  --p-cobalt-glow: rgba(43, 78, 255, 0.28);
+
+  --p-cyan-500: #19c3e0;
+  --p-cyan-400: #38d9f5;
+  --p-cyan-300: #7be6fa;
+  --p-cyan-glow: rgba(56, 217, 245, 0.22);
+
+  /* Feedback Primitives */
+  --p-error-light: #b91c1c;
+  --p-error-bg: #fef2f2;
+  --p-success-light: #0f766e;
+  --p-success-bg: #f0fdfa;
+
+  /* Typography Primitives */
+  --p-font-display: 'Syne', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --p-font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Fluid Display & Editorial Type Scale */
+  --p-text-hero: clamp(2.65rem, 6.2vw, 5.75rem);
+  --p-text-display-lg: clamp(2.25rem, 4.8vw, 4.4rem);
+  --p-text-display-md: clamp(1.75rem, 3.2vw, 2.85rem);
+  --p-text-display-sm: clamp(1.35rem, 2vw, 1.85rem);
+  --p-text-body-lg: clamp(1.0625rem, 1.25vw, 1.2rem);
+  --p-text-body: 1.0625rem; /* 17px airy readable baseline */
+  --p-text-sm: 0.9375rem;
+  --p-text-xs: 0.8125rem;
+
+  /* Spacing Primitives */
+  --p-space-1: 0.25rem;
+  --p-space-2: 0.5rem;
+  --p-space-3: 0.75rem;
+  --p-space-4: 1rem;
+  --p-space-5: 1.5rem;
+  --p-space-6: 2rem;
+  --p-space-7: 2.75rem;
+  --p-space-8: 4rem;
+  --p-space-9: 5.5rem;
+  --p-space-10: 7.5rem;
+
+  /* Radii Primitives */
+  --p-radius-sm: 10px;
+  --p-radius-md: 16px;
+  --p-radius-lg: 24px;
+  --p-radius-xl: 32px;
+  --p-radius-pill: 9999px;
+
+  /* Motion Primitives */
+  --p-ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --p-ease-swift: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --p-dur-fast: 180ms;
+  --p-dur-med: 320ms;
+  --p-dur-slow: 560ms;
+
+  /* Z-Index Scale */
+  --p-z-base: 1;
+  --p-z-sticky: 20;
+  --p-z-header: 40;
+  --p-z-backdrop: 70;
+  --p-z-sheet: 80;
+  --p-z-overlay: 90;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  /* Cool Ice Gallery Chapter */
+  --bg-gallery: var(--p-ice-100);
+  --surface-gallery: var(--p-ice-0);
+  --surface-gallery-subtle: var(--p-ice-50);
+  --surface-gallery-tint: var(--p-ice-200);
+  --text-gallery-primary: var(--p-ink-950);
+  --text-gallery-secondary: var(--p-ink-800);
+  --text-gallery-muted: var(--p-slate-600);
+  --border-gallery: rgba(11, 13, 20, 0.12);
+  --border-gallery-strong: rgba(11, 13, 20, 0.24);
+
+  /* Cinema Obsidian Theater Chapter */
+  --bg-cinema: var(--p-obsidian-950);
+  --surface-cinema: var(--p-obsidian-850);
+  --surface-cinema-elevated: var(--p-obsidian-800);
+  --text-cinema-primary: var(--p-chalk-100);
+  --text-cinema-muted: var(--p-mist-300);
+  --border-cinema: rgba(244, 246, 250, 0.13);
+  --border-cinema-strong: rgba(244, 246, 250, 0.26);
+
+  /* Accents & Focus */
+  --accent-cobalt: var(--p-cobalt-500);
+  --accent-cobalt-hover: var(--p-cobalt-600);
+  --accent-cyan: var(--p-cyan-400);
+  --focus-ring-light: var(--p-cobalt-500);
+  --focus-ring-dark: var(--p-cyan-400);
+
+  /* Shadows (Soft, architectural — never muddy) */
+  --shadow-pill: 0 10px 28px rgba(11, 13, 20, 0.1);
+  --shadow-stage: 0 32px 80px rgba(10, 11, 15, 0.26);
+  --shadow-card-light: 0 18px 48px rgba(11, 13, 20, 0.06);
+  --shadow-sheet: -24px 0 72px rgba(0, 0, 0, 0.55);
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --container-max: 1360px;
+  --stage-frame-pad: clamp(12px, 1.7vw, 24px);
+  --section-pad-y: clamp(4.5rem, 8.5vw, 8.25rem);
+  --section-pad-x: clamp(1.25rem, 3.6vw, 3.25rem);
+  --hero-radius: clamp(22px, 2.5vw, 32px);
+  --tile-radius: 24px;
+  --pill-min-h: 44px;
+  --sheet-max-w: 690px;
+}

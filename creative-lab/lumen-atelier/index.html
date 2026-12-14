@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYFA — Lumen Atelier · Student Software Projects, Courses &amp; Mentored Internships</title>
+  <meta name="description" content="Build real final-year CS &amp; IT software projects, learn practical engineering courses, and join mentored internships and in-plant training at SYFA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       1. FLOATING WHITE PILL NAVIGATION
+       ===================================================================== -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#top" class="brand-mark" aria-label="SYFA Studio home">
+        <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="18" fill="#181614"/>
+          <path d="M11 23.5C11 16.8 14.4 11.5 18 11.5C21.6 11.5 25 16.8 25 23.5" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="18" cy="18.5" r="4" fill="#14804A"/>
+          <circle cx="18" cy="18.5" r="1.5" fill="#DCFCE7"/>
+          <line x1="10" y1="24" x2="26" y2="24" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-mark__word">SYFA</span>
+        <span class="brand-mark__sub">Student Engineering Studio</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#internships">Internships</a></li>
+        <li><a href="#mentorship">How We Mentor</a></li>
+      </ul>
+
+      <a href="#enquire" class="btn btn--primary btn--sm nav-cta-desktop">Start a Project</a>
+
+      <button
+        type="button"
+        id="mobile-menu-open"
+        class="nav-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-sheet"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="3" y1="14" x2="13" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Sunlit Linen Navigation Sheet -->
+  <div id="mobile-sheet" class="mobile-sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-sheet__top">
+      <a href="#top" class="brand-mark">
+        <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="18" fill="#181614"/>
+          <path d="M11 23.5C11 16.8 14.4 11.5 18 11.5C21.6 11.5 25 16.8 25 23.5" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="18" cy="18.5" r="4" fill="#14804A"/>
+          <line x1="10" y1="24" x2="26" y2="24" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-mark__word">SYFA</span>
+      </a>
+      <button type="button" id="mobile-menu-close" class="mobile-sheet__close" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="mobile-sheet__nav">
+      <li><a href="#projects">Projects <span aria-hidden="true">↗</span></a></li>
+      <li><a href="#courses">Courses <span aria-hidden="true">↗</span></a></li>
+      <li><a href="#internships">Internships <span aria-hidden="true">↗</span></a></li>
+      <li><a href="#mentorship">How We Mentor <span aria-hidden="true">↗</span></a></li>
+    </ul>
+
+    <div class="mobile-sheet__footer">
+      <a href="#enquire" class="btn btn--primary">Start a Project</a>
+      <p class="mobile-sheet__note">Hands-on final-year projects, practical courses, and college internships.</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         2. HERO EDITORIAL POSTER + CURVED 5-CARD TACTILE FAN
+         =================================================================== -->
+    <section id="top" class="hero">
+      <div class="container hero__inner">
+        <div class="hero__poster">
+          <div class="hero__eyebrow-pill">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span>Final-Year CS &amp; IT Projects · Practical Courses · Mentored Internships</span>
+          </div>
+
+          <h1 class="display-xl hero__headline">
+            Build real software you are
+            <span class="hero__emphasis">
+              proud
+              <svg class="hero__underline" viewBox="0 0 180 20" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 15C44 5 128 3 176 12" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            to show the world.
+          </h1>
+
+          <p class="hero__subcopy">
+            From your first architecture sketch to final viva defense—build live final-year projects,
+            take hands-on engineering courses, and complete mentored internships where you understand every line you ship.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              Explore Student Projects <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#courses" class="btn btn--outline">
+              Browse Practical Courses
+            </a>
+          </div>
+        </div>
+
+        <!-- SIGNATURE HERO VISUAL: Angled Curved Fan of 5 Tactile Illustrated Cards -->
+        <div class="fan-stage" aria-label="Interactive showcase of 5 student engineering tracks">
+          <div class="fan-deck" id="fan-deck">
+            <!-- Card 1: AI Vision Lab (Bespoke Multi-Layer SVG) -->
+            <button type="button" class="fan-card" data-index="0" data-active="false" aria-pressed="false">
+              <div class="fan-card__art">
+                <svg viewBox="0 0 240 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="240" height="245" fill="#EFF7F2"/>
+                  <circle cx="120" cy="120" r="88" fill="#DCFCE7"/>
+                  <circle cx="120" cy="120" r="68" stroke="#14804A" stroke-opacity="0.35" stroke-dasharray="4 6" stroke-width="1.5"/>
+                  <path d="M56 120C76 82 164 82 184 120C164 158 76 158 56 120Z" fill="#FFFFFF" stroke="#14804A" stroke-width="2.2"/>
+                  <circle cx="120" cy="120" r="28" fill="#14804A"/>
+                  <circle cx="120" cy="120" r="13" fill="#181614"/>
+                  <circle cx="114" cy="114" r="4" fill="#FAF7F2"/>
+                  <circle cx="152" cy="96" r="14" fill="#F59E0B" fill-opacity="0.28" stroke="#F59E0B" stroke-width="1.8"/>
+                  <circle cx="152" cy="96" r="3.5" fill="#F59E0B"/>
+                  <path d="M40 50H28V62M200 50H212V62M40 190H28V178M200 190H212V178" stroke="#181614" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="fan-card__meta">
+                <span class="fan-card__num">01</span>
+                <span class="fan-card__dot" style="background: #14804A;"></span>
+              </div>
+              <span class="fan-card__title">AI Vision Lab</span>
+              <span class="fan-card__tag">Deep Learning &amp; Triage</span>
+            </button>
+
+            <!-- Card 2: Full-Stack Product (Bespoke Floating App-Layer SVG) -->
+            <button type="button" class="fan-card" data-index="1" data-active="false" aria-pressed="false">
+              <div class="fan-card__art">
+                <svg viewBox="0 0 240 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="240" height="245" fill="#F4F7FE"/>
+                  <circle cx="186" cy="56" r="56" fill="#DBEAFE"/>
+                  <circle cx="52" cy="194" r="48" fill="#FEF3C7" fill-opacity="0.8"/>
+                  <!-- Back Floating Layer -->
+                  <rect x="34" y="42" width="142" height="106" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.3" stroke-width="1.6"/>
+                  <rect x="48" y="60" width="66" height="8" rx="4" fill="#DBEAFE"/>
+                  <rect x="48" y="76" width="108" height="8" rx="4" fill="#F1ECE3"/>
+                  <rect x="48" y="92" width="84" height="8" rx="4" fill="#F1ECE3"/>
+                  <!-- Front Floating App Card -->
+                  <rect x="64" y="92" width="144" height="114" rx="18" fill="#FFFFFF" stroke="#181614" stroke-width="2"/>
+                  <circle cx="82" cy="110" r="3.5" fill="#C84B31"/>
+                  <circle cx="94" cy="110" r="3.5" fill="#F59E0B"/>
+                  <circle cx="106" cy="110" r="3.5" fill="#14804A"/>
+                  <rect x="80" y="126" width="112" height="32" rx="10" fill="#2563EB"/>
+                  <rect x="92" y="138" width="54" height="8" rx="4" fill="#FFFFFF"/>
+                  <rect x="80" y="168" width="52" height="22" rx="8" fill="#DCFCE7"/>
+                  <rect x="140" y="168" width="52" height="22" rx="8" fill="#FAF7F2" stroke="#D8CFC0"/>
+                </svg>
+              </div>
+              <div class="fan-card__meta">
+                <span class="fan-card__num">02</span>
+                <span class="fan-card__dot" style="background: #2563EB;"></span>
+              </div>
+              <span class="fan-card__title">Full-Stack Product</span>
+              <span class="fan-card__tag">MERN, Django &amp; APIs</span>
+            </button>
+
+            <!-- Card 3: Cyber Defense (Default Center Hero Card — Precision Shield & Waveform SVG) -->
+            <button type="button" class="fan-card" data-index="2" data-active="true" aria-pressed="true">
+              <div class="fan-card__art">
+                <svg viewBox="0 0 240 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="240" height="245" fill="#1B1917"/>
+                  <circle cx="120" cy="116" r="88" stroke="#FAF7F2" stroke-opacity="0.14" stroke-width="1.2"/>
+                  <circle cx="120" cy="116" r="64" stroke="#F59E0B" stroke-opacity="0.45" stroke-dasharray="4 5" stroke-width="1.4"/>
+                  <path d="M120 56L164 74V116C164 146 144 167 120 177C96 167 76 146 76 116V74L120 56Z" fill="#26231F" stroke="#FAF7F2" stroke-width="2"/>
+                  <path d="M120 71L151 84V115C151 137 137 152 120 160C103 152 89 137 89 115V84L120 71Z" fill="#C84B31" fill-opacity="0.26" stroke="#F59E0B" stroke-width="1.6"/>
+                  <path d="M40 202C64 202 72 184 94 184C116 184 122 210 144 210C166 210 176 188 200 188" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="164" cy="74" r="5" fill="#F59E0B"/>
+                  <path d="M107 116L116 125L134 105" stroke="#DCFCE7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="fan-card__meta">
+                <span class="fan-card__num">03</span>
+                <span class="fan-card__dot" style="background: #F59E0B;"></span>
+              </div>
+              <span class="fan-card__title">Cyber Defense</span>
+              <span class="fan-card__tag">Threat Radar &amp; Audits</span>
+            </button>
+
+            <!-- Card 4: Smart IoT Edge (Real Staged Studio Visual) -->
+            <button type="button" class="fan-card" data-index="3" data-active="false" aria-pressed="false">
+              <div class="fan-card__art fan-card__art--hardware">
+                <img src="../assets/art-tactile-hardware.jpg" alt="Modular aluminum and emerald IoT edge hardware studio blocks">
+              </div>
+              <div class="fan-card__meta">
+                <span class="fan-card__num">04</span>
+                <span class="fan-card__dot" style="background: #C84B31;"></span>
+              </div>
+              <span class="fan-card__title">Smart IoT Edge</span>
+              <span class="fan-card__tag">Sensors &amp; Telemetry</span>
+            </button>
+
+            <!-- Card 5: Cloud & Systems (Real Staged Studio Visual) -->
+            <button type="button" class="fan-card" data-index="4" data-active="false" aria-pressed="false">
+              <div class="fan-card__art fan-card__art--isometric">
+                <img src="../assets/art-isometric-system.jpg" alt="Isometric distributed cloud servers and system architecture illustration">
+              </div>
+              <div class="fan-card__meta">
+                <span class="fan-card__num">05</span>
+                <span class="fan-card__dot" style="background: #5B21B6;"></span>
+              </div>
+              <span class="fan-card__title">Cloud &amp; Systems</span>
+              <span class="fan-card__tag">Queues &amp; Containers</span>
+            </button>
+          </div>
+
+          <!-- Mobile dot controls -->
+          <div class="fan-dots" role="group" aria-label="Select featured track card">
+            <button type="button" class="fan-dot" aria-label="AI Vision Lab" aria-pressed="false"></button>
+            <button type="button" class="fan-dot" aria-label="Full-Stack Product" aria-pressed="false"></button>
+            <button type="button" class="fan-dot" aria-label="Cyber Defense" aria-pressed="true"></button>
+            <button type="button" class="fan-dot" aria-label="Smart IoT Edge" aria-pressed="false"></button>
+            <button type="button" class="fan-dot" aria-label="Cloud and Systems" aria-pressed="false"></button>
+          </div>
+
+          <!-- Live single-line interactive caption bar -->
+          <div class="fan-caption-bar">
+            <p class="fan-caption-bar__text" id="fan-caption-text" aria-live="polite">
+              <strong>Cybersecurity &amp; Threat Detection</strong> — Inspect URLs, emails, and network behavior in real time with transparent scoring rules you can explain in viva.
+            </p>
+            <a href="#projects" class="fan-caption-bar__cta" id="fan-caption-cta" data-filter-target="cyber">
+              See projects in this track <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. SAMPLE PROJECT EXHIBITION GALLERY (#projects)
+         =================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div class="section-header__copy">
+            <span class="eyebrow"><span class="eyebrow__dot"></span>Representative Student Builds</span>
+            <h2 class="display-lg">Projects built to run live, not sit in a folder.</h2>
+            <p class="section-header__lead">
+              Select any build below to inspect its story, architecture flow, and how mentors pace all four college reviews—every project is customized around your branch and viva syllabus.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter representative projects by domain">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All Builds</button>
+            <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false">AI &amp; Vision</button>
+            <button type="button" class="filter-pill" data-filter="web" aria-pressed="false">Web &amp; Full-Stack</button>
+            <button type="button" class="filter-pill" data-filter="cyber" aria-pressed="false">Cybersecurity</button>
+            <button type="button" class="filter-pill" data-filter="iot" aria-pressed="false">IoT &amp; Cloud</button>
+          </div>
+        </div>
+
+        <div class="project-gallery" id="project-gallery" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <p class="gallery-footnote">
+          Representative studio builds shown for illustration — final project scope, dataset, and architecture are tailored individually for each student team.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. PRACTICAL TECHNICAL COURSES (#courses)
+         =================================================================== -->
+    <section id="courses" class="section section--linen">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Practical Technical Courses</span>
+          <h2 class="display-lg">Learn by shipping things that <span class="serif-italic">actually work.</span></h2>
+          <p class="section-header__lead">
+            Explore our hands-on tracks across Python, Java, MERN, Django, AI/ML, Cybersecurity, and Cloud. Tap a subject below to preview what you build.
+          </p>
+        </div>
+
+        <div style="text-align: center;">
+          <div class="track-toggles" role="tablist" aria-label="Practical course tracks">
+            <button type="button" class="track-toggle" role="tab" data-track="python-ai" aria-selected="true">Python &amp; AI</button>
+            <button type="button" class="track-toggle" role="tab" data-track="fullstack-web" aria-selected="false">Full-Stack Web</button>
+            <button type="button" class="track-toggle" role="tab" data-track="java-systems" aria-selected="false">Java Systems</button>
+            <button type="button" class="track-toggle" role="tab" data-track="cyber-cloud" aria-selected="false">Cybersecurity &amp; Cloud</button>
+          </div>
+        </div>
+
+        <div class="course-stage" id="course-stage" role="tabpanel" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="course-subgrid" id="course-subgrid">
+          <!-- Complementary 2 course tiles populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. INTERNSHIPS, IN-PLANT TRAINING (IPT) & WORKSHOPS (#internships)
+         =================================================================== -->
+    <section id="internships" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>College Programs &amp; Studio Training</span>
+          <h2 class="display-lg">Real studio rhythm before graduation.</h2>
+          <p class="section-header__lead">
+            Whether you need a focused semester-break IPT, a multi-week mentored engineering internship, or a hands-on workshop for your college department—every format ends in running code.
+          </p>
+        </div>
+
+        <div class="programs-spread">
+          <!-- Column 1: In-Plant Training -->
+          <article class="program-card">
+            <div>
+              <div class="program-card__art">
+                <svg viewBox="0 0 360 214" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="214" fill="#F1ECE3"/>
+                  <circle cx="290" cy="48" r="64" fill="#DCFCE7"/>
+                  <rect x="40" y="54" width="124" height="106" rx="18" fill="#FFFFFF" stroke="#181614" stroke-opacity="0.16" stroke-width="1.5"/>
+                  <rect x="58" y="76" width="54" height="8" rx="4" fill="#14804A"/>
+                  <rect x="58" y="94" width="84" height="7" rx="3.5" fill="#D8CFC0"/>
+                  <rect x="58" y="110" width="68" height="7" rx="3.5" fill="#D8CFC0"/>
+                  <rect x="58" y="132" width="38" height="12" rx="6" fill="#FEF3C7"/>
+                  <path d="M178 107H216" stroke="#181614" stroke-width="2" stroke-dasharray="4 4"/>
+                  <rect x="218" y="64" width="102" height="86" rx="18" fill="#14804A"/>
+                  <path d="M254 108L265 119L286 96" stroke="#FAF7F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="program-card__body">
+                <span class="program-card__duration">5 – 15 Days · Semester Break</span>
+                <h3 class="display-sm">In-Plant Training (IPT)</h3>
+                <p class="program-card__text">
+                  Designed for college IPT schedules without boring slide marathons. Spend your break shadowing real software workflows, setting up Git repositories, and building a clean mini-prototype.
+                </p>
+                <p class="program-card__outcome">
+                  Includes mentored lab time, mini-demo walkthrough, and structured attendance &amp; completion documentation for college submission.
+                </p>
+              </div>
+            </div>
+            <div class="program-card__action">
+              <button
+                type="button"
+                class="btn btn--subtle btn--sm js-prefill-trigger"
+                data-prefill-label="Program: In-Plant Training (5–15 Days)"
+                data-prefill-type="In-Plant Training (IPT)"
+              >
+                Apply or Enquire <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Column 2: Hands-On Technical Internships -->
+          <article class="program-card">
+            <div>
+              <div class="program-card__art">
+                <svg viewBox="0 0 360 214" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="214" fill="#F1ECE3"/>
+                  <circle cx="72" cy="170" r="68" fill="#DBEAFE"/>
+                  <rect x="44" y="42" width="272" height="130" rx="20" fill="#FFFFFF" stroke="#181614" stroke-opacity="0.16" stroke-width="1.5"/>
+                  <rect x="64" y="64" width="70" height="86" rx="12" fill="#FAF7F2" stroke="#E7E0D5"/>
+                  <rect x="74" y="78" width="44" height="8" rx="4" fill="#2563EB"/>
+                  <rect x="74" y="96" width="50" height="18" rx="6" fill="#FFFFFF" stroke="#D8CFC0"/>
+                  <rect x="74" y="122" width="50" height="18" rx="6" fill="#FFFFFF" stroke="#D8CFC0"/>
+                  <rect x="146" y="64" width="70" height="86" rx="12" fill="#FAF7F2" stroke="#E7E0D5"/>
+                  <rect x="156" y="78" width="44" height="8" rx="4" fill="#F59E0B"/>
+                  <rect x="156" y="96" width="50" height="26" rx="6" fill="#FEF3C7"/>
+                  <rect x="228" y="64" width="70" height="86" rx="12" fill="#DCFCE7"/>
+                  <rect x="238" y="78" width="44" height="8" rx="4" fill="#14804A"/>
+                  <path d="M250 116L259 125L276 107" stroke="#14804A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="program-card__body">
+                <span class="program-card__duration">4 – 8 Weeks · Sprint-Based</span>
+                <h3 class="display-sm">Hands-On Technical Internships</h3>
+                <p class="program-card__text">
+                  Work inside a realistic engineering sprint cadence—scoping features, writing clean pull requests, fixing review feedback, and shipping a working module in AI, Full-Stack Web, Java, or Cloud.
+                </p>
+                <p class="program-card__outcome">
+                  Focused strictly on honest engineering craftsmanship and mentor code reviews—no hollow guarantees, just verifiable work in your GitHub.
+                </p>
+              </div>
+            </div>
+            <div class="program-card__action">
+              <button
+                type="button"
+                class="btn btn--subtle btn--sm js-prefill-trigger"
+                data-prefill-label="Program: Hands-On Technical Internship (4–8 Weeks)"
+                data-prefill-type="Technical Internship"
+              >
+                Apply or Enquire <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Column 3: Campus Workshops for Colleges -->
+          <article class="program-card">
+            <div>
+              <div class="program-card__art">
+                <svg viewBox="0 0 360 214" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="214" fill="#F1ECE3"/>
+                  <circle cx="294" cy="176" r="66" fill="#FEF3C7"/>
+                  <circle cx="110" cy="106" r="44" fill="#FFFFFF" stroke="#181614" stroke-width="1.8"/>
+                  <circle cx="110" cy="106" r="16" fill="#14804A"/>
+                  <circle cx="192" cy="76" r="28" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+                  <circle cx="192" cy="76" r="9" fill="#2563EB"/>
+                  <circle cx="222" cy="142" r="34" fill="#181614"/>
+                  <circle cx="222" cy="142" r="11" fill="#F59E0B"/>
+                  <line x1="149" y1="90" x2="166" y2="83" stroke="#181614" stroke-width="1.8"/>
+                  <line x1="150" y1="122" x2="189" y2="133" stroke="#181614" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <div class="program-card__body">
+                <span class="program-card__duration">1 – 3 Days · On-Campus or Studio</span>
+                <h3 class="display-sm">Campus Workshops for Colleges</h3>
+                <p class="program-card__text">
+                  High-energy build sessions curated for CSE, IT, AI/DS, and MCA departments. Instead of passive lectures, students code together and deploy a working app before the final bell.
+                </p>
+                <p class="program-card__outcome">
+                  Custom topics available for faculty coordinators: Applied AI, Modern Full-Stack, Git &amp; Cloud Deploy, or Secure Coding Labs.
+                </p>
+              </div>
+            </div>
+            <div class="program-card__action">
+              <button
+                type="button"
+                class="btn btn--subtle btn--sm js-prefill-trigger"
+                data-prefill-label="Program: Campus Workshop for College Department"
+                data-prefill-type="Campus Workshop"
+              >
+                Apply or Enquire <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. HOW MENTORSHIP WORKS (#mentorship)
+         =================================================================== -->
+    <section id="mentorship" class="section section--linen">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>How We Mentor</span>
+          <h2 class="display-lg">Zero copy-paste mystery. <span class="serif-italic">Every line makes sense.</span></h2>
+          <p class="section-header__lead">
+            Nothing feels worse than standing in front of an external examiner unable to explain your own repository. Our entire studio exists to make sure that never happens to you.
+          </p>
+        </div>
+
+        <div class="mentorship-grid">
+          <article class="moment-card">
+            <span class="moment-card__num">01</span>
+            <h3 class="moment-card__title">Scope Something Real</h3>
+            <p class="moment-card__body">
+              We listen to your degree rules, timeline, and interests—then sketch a clean, achievable system you will actually be excited to demo.
+            </p>
+          </article>
+
+          <article class="moment-card">
+            <span class="moment-card__num">02</span>
+            <h3 class="moment-card__title">Build Line by Line</h3>
+            <p class="moment-card__body">
+              No mysterious zip files handed over at the end. You write, debug, and commit your modules alongside mentors who explain the “why” behind each choice.
+            </p>
+          </article>
+
+          <article class="moment-card">
+            <span class="moment-card__num">03</span>
+            <h3 class="moment-card__title">Rehearse Every Review</h3>
+            <p class="moment-card__body">
+              From Zeroth Review architecture slides to live 2nd Review APIs, we align milestones with your department calendar so every check-in feels calm.
+            </p>
+          </article>
+
+          <article class="moment-card">
+            <span class="moment-card__num">04</span>
+            <h3 class="moment-card__title">Defend Your Own Code</h3>
+            <p class="moment-card__body">
+              Before your final viva, we run a friendly mock defense covering edge cases, trade-offs, and live demos—so you speak like an engineer.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. WARM CONVERSATIONAL STUDENT ENQUIRY (#enquire)
+         =================================================================== -->
+    <section id="enquire" class="section">
+      <div class="container">
+        <div class="enquiry-layout">
+          <div class="enquiry-intro">
+            <span class="eyebrow"><span class="eyebrow__dot"></span>Start a Conversation</span>
+            <h2 class="display-lg">Tell us what you want to build next.</h2>
+            <p class="section-header__lead">
+              Share your branch, semester timeline, or the course track you are curious about. Even if you only have a rough idea, we will help you shape it cleanly.
+            </p>
+
+            <ol class="enquiry-steps">
+              <li>
+                <span class="enquiry-steps__num">1</span>
+                <span><strong>Share your goal</strong> — pick a representative build, a practical course, or describe your own idea.</span>
+              </li>
+              <li>
+                <span class="enquiry-steps__num">2</span>
+                <span><strong>Quick mentor scope call</strong> — we match the stack and milestone plan to your college calendar.</span>
+              </li>
+              <li>
+                <span class="enquiry-steps__num">3</span>
+                <span><strong>Start building together</strong> — begin with a clean starter roadmap and hands-on weekly guidance.</span>
+              </li>
+            </ol>
+
+            <div class="studio-contact-card">
+              <p class="studio-contact-card__title">Studio Contact (Preview Details)</p>
+              <p class="studio-contact-card__detail">
+                Provisional studio contact details for this preview: <strong>hello@syfa-studio.example</strong> · Mon–Sat, 10:00 AM – 6:30 PM IST. Final studio phone, WhatsApp, and city address will be connected at launch.
+              </p>
+            </div>
+          </div>
+
+          <div class="enquiry-card">
+            <div id="enquiry-context-banner" class="context-banner" hidden>
+              <span id="enquiry-context-text"></span>
+              <button type="button" id="clear-context-btn" class="context-banner__clear" aria-label="Remove selected interest">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <form id="student-enquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="field-name">Full Name</label>
+                  <input id="field-name" name="name" type="text" class="field__input" autocomplete="name" placeholder="e.g., Ananya Krishnan" required aria-describedby="field-name-error">
+                  <p class="field__error" id="field-name-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label for="field-email">Email Address</label>
+                  <input id="field-email" name="email" type="email" class="field__input" autocomplete="email" placeholder="ananya@college.edu" required aria-describedby="field-email-error">
+                  <p class="field__error" id="field-email-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label for="field-phone">Phone or WhatsApp</label>
+                  <input id="field-phone" name="phone" type="tel" class="field__input" autocomplete="tel" placeholder="+91 98XXX XXXXX" required aria-describedby="field-phone-error">
+                  <p class="field__error" id="field-phone-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label for="field-degree">Degree &amp; Branch</label>
+                  <input id="field-degree" name="degree" type="text" class="field__input" placeholder="e.g., B.Tech CSE (Final Year), MCA" required aria-describedby="field-degree-error">
+                  <p class="field__error" id="field-degree-error" role="alert"></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="field-type">What Are You Looking For?</label>
+                  <select id="field-type" name="type" class="field__input" required aria-describedby="field-type-error">
+                    <option value="">Select an option…</option>
+                    <option value="Final-Year Project">Final-Year Project</option>
+                    <option value="Practical Course">Practical Course</option>
+                    <option value="In-Plant Training (IPT)">In-Plant Training (IPT)</option>
+                    <option value="Technical Internship">Technical Internship</option>
+                    <option value="Campus Workshop">Campus Workshop</option>
+                  </select>
+                  <p class="field__error" id="field-type-error" role="alert"></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="field-note">Tell us about your idea or timeline (optional)</label>
+                  <textarea id="field-note" name="note" class="field__input" placeholder="Team size, review month, preferred tech stack, or questions about syllabus…"></textarea>
+                  <p class="field__error" id="field-note-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <p class="form-disclaimer">Interactive studio preview — submitting generates a local summary without transmitting external messages.</p>
+                <button type="submit" class="btn btn--primary">
+                  Preview Enquiry <span class="btn__arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Local Prototype Preview Receipt -->
+            <div id="enquiry-receipt" class="enquiry-receipt" hidden tabindex="-1" aria-live="polite">
+              <span class="receipt-badge">✓ Local Preview Captured</span>
+              <h3 class="display-sm">Your enquiry summary is ready.</h3>
+              <dl class="receipt-summary" id="receipt-summary"></dl>
+              <p class="receipt-honest-note">
+                This homepage is running as a local interactive prototype, so nothing was sent over the network. When SYFA launches live, this form will deliver your details directly to our mentorship desk.
+              </p>
+              <div>
+                <button type="button" id="receipt-reset-btn" class="btn btn--outline btn--sm">Send another enquiry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PROGRESSIVE DISCLOSURE SLIDE-OVER STUDIO DRAWER
+       ===================================================================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <aside
+    id="studio-drawer"
+    class="studio-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="drawer-title"
+  >
+    <div class="studio-drawer__header">
+      <div>
+        <div class="studio-drawer__head-meta">
+          <span id="drawer-category-pill" class="topic-pill topic-pill--sage">Category</span>
+          <span class="drawer-rep-tag">Representative Student Build</span>
+        </div>
+        <h2 id="drawer-title" class="display-md">Project Title</h2>
+      </div>
+      <button type="button" id="drawer-close" class="studio-drawer__close" aria-label="Close project details">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Project details sections">
+      <button type="button" class="drawer-tab" role="tab" data-tab="story" aria-selected="true" aria-controls="panel-story">Story &amp; Preview</button>
+      <button type="button" class="drawer-tab" role="tab" data-tab="architecture" aria-selected="false" aria-controls="panel-architecture">Architecture &amp; Stack</button>
+      <button type="button" class="drawer-tab" role="tab" data-tab="reviews" aria-selected="false" aria-controls="panel-reviews">4 College Reviews</button>
+    </div>
+
+    <div class="studio-drawer__body">
+      <div id="panel-story" class="drawer-panel" role="tabpanel"></div>
+      <div id="panel-architecture" class="drawer-panel" role="tabpanel" hidden></div>
+      <div id="panel-reviews" class="drawer-panel" role="tabpanel" hidden></div>
+    </div>
+
+    <div class="studio-drawer__footer">
+      <p class="studio-drawer__footer-note">Customized to your branch, dataset &amp; viva dates.</p>
+      <button type="button" id="drawer-build-cta" class="btn btn--primary">
+        Build a project like this <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MINIMAL SUNLIT FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#top" class="brand-mark">
+          <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="18" fill="#181614"/>
+            <path d="M11 23.5C11 16.8 14.4 11.5 18 11.5C21.6 11.5 25 16.8 25 23.5" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18" cy="18.5" r="4" fill="#14804A"/>
+            <line x1="10" y1="24" x2="26" y2="24" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-mark__word">SYFA</span>
+        </a>
+
+        <ul class="footer-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#internships">Internships</a></li>
+          <li><a href="#mentorship">How We Mentor</a></li>
+          <li><a href="#enquire">Enquire</a></li>
+        </ul>
+
+        <div class="footer-note">
+          <span>SYFA Student Engineering Studio · Working brand preview (Lumen Atelier).</span>
+          <span>Sample builds shown are representative educational projects.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

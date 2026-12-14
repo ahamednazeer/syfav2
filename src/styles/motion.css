@@ -1,0 +1,342 @@
+/* ==========================================================================
+   SYFA — Centralized Motion Design System
+   Emil Kowalski Animation Philosophy · GPU-Only Transforms & Opacity
+   Zero `transition: all` · Sub-300ms UI Durations · Reduced-Motion Safe
+   ========================================================================== */
+
+:root {
+  /* Emil Kowalski Exact Easing Curves (No Approximations) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* Strong ease-out for UI entrances & exits */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* Strong ease-in-out for on-screen movement */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* Crisp iOS-like curve for modals & drawers */
+
+  /* Legacy Aliases (Preserves 100% compatibility across existing stylesheets) */
+  --ease-standard: var(--ease-out);
+  --ease-spring: var(--ease-out);
+  --ease-exit: var(--ease-out);
+  --ease-snappy: var(--ease-out);
+
+  /* Sub-300ms UI Motion Durations */
+  --motion-micro: 140ms;      /* Button press, focus, toggle states */
+  --motion-hover: 200ms;      /* Hover & color state transitions */
+  --motion-component: 280ms;  /* Tabs, dropdowns, modals, drawers, theme color-shifts */
+  --motion-reveal: 380ms;     /* Restrained section/content reveals */
+  --motion-stagger: 50ms;     /* Staggered entrance step (30-80ms band) */
+}
+
+/* ==========================================================================
+   Single-Fire Section & Content Reveals (GPU-Only: transform + opacity)
+   ========================================================================== */
+.reveal-block {
+  --reveal-delay: calc(var(--stagger-index, 0) * var(--motion-stagger));
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--motion-reveal) var(--ease-out) var(--reveal-delay),
+    transform var(--motion-reveal) var(--ease-out) var(--reveal-delay);
+  will-change: opacity, transform;
+}
+
+.reveal-block[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* ==========================================================================
+   Interior Page Hero Visual Frame (Crisp Architectural Spec · Zero CLS)
+   ========================================================================== */
+.page-hero-visual {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--p-alabaster);
+  border: 1px solid rgba(17, 19, 24, 0.09);
+  box-shadow: 0 10px 28px rgba(17, 19, 24, 0.06);
+  display: grid;
+  place-items: center;
+  position: relative;
+  contain: layout paint;
+}
+
+.page-hero-visual img,
+.page-hero-visual svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.page-hero--ultramarine .page-hero-visual,
+.page-hero--coral-deep .page-hero-visual,
+.page-hero--iris .page-hero-visual,
+.page-hero--jet .page-hero-visual {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 40px rgba(17, 19, 24, 0.22);
+}
+
+@media (max-width: 1080px) {
+  .page-hero-visual {
+    aspect-ratio: 16 / 10;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-hero-visual {
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Architectural Physics Playground Shell (Zero Control/Node Overlap)
+   Three dedicated vertical bands: .stage-topbar -> .stage-canvas-wrap -> .stage-dock
+   ========================================================================== */
+.playground-stage.playground-stage--architectural {
+  position: relative;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  border-radius: 18px;
+  background-color: var(--p-chalk, #ffffff);
+  border: 1px solid rgba(17, 19, 24, 0.09);
+  box-shadow: 0 12px 32px rgba(17, 19, 24, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Dedicated Top Architectural Header Strip */
+.stage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 1.15rem;
+  min-height: 48px;
+  background-color: var(--p-chalk, #ffffff);
+  border-bottom: 1px solid rgba(17, 19, 24, 0.09);
+  position: relative;
+  z-index: 2;
+}
+
+.stage-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  color: #111318;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.stage-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background-color var(--motion-hover) var(--ease-out);
+}
+
+.stage-topbar-hint {
+  color: var(--p-ink-muted, #5e5e5a);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Dedicated Interactive Canvas Stage */
+.stage-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 38vw, 410px);
+  background-color: #f7f6f2;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.stage-canvas-wrap .playground-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* Dedicated Hairline-Separated Control Footer Bar */
+.stage-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  background-color: var(--p-chalk, #ffffff);
+  border-top: 1px solid rgba(17, 19, 24, 0.09);
+  position: relative;
+  z-index: 2;
+}
+
+.stage-dock-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stage-dock-btn {
+  min-height: var(--touch-min, 44px);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid rgba(17, 19, 24, 0.11);
+  background-color: #f7f6f2;
+  color: #111318;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-hover) var(--ease-out),
+    border-color var(--motion-hover) var(--ease-out),
+    color var(--motion-hover) var(--ease-out),
+    transform var(--motion-micro) var(--ease-out);
+}
+
+.stage-dock-btn:active {
+  transform: scale(0.97);
+}
+
+.stage-dock-btn:focus-visible {
+  outline: 2px solid var(--p-ultramarine, #2451ff);
+  outline-offset: 2px;
+}
+
+.stage-dock-btn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stage-dock-btn[aria-pressed='true'] {
+  background-color: #111318;
+  border-color: #111318;
+  color: #ffffff;
+}
+
+.stage-dock-btn--shuffle {
+  background-color: var(--p-ultramarine, #2451ff);
+  border-color: var(--p-ultramarine, #2451ff);
+  color: #ffffff;
+  padding-inline: 1.15rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage-dock-btn:hover {
+    background-color: #eceae1;
+    border-color: rgba(17, 19, 24, 0.2);
+  }
+
+  .stage-dock-btn[aria-pressed='true']:hover {
+    background-color: #20222a;
+    border-color: #20222a;
+  }
+
+  .stage-dock-btn--shuffle:hover {
+    background-color: var(--p-ultramarine-deep, #183dd1);
+    border-color: var(--p-ultramarine-deep, #183dd1);
+  }
+}
+
+@media (max-width: 640px) {
+  .stage-topbar {
+    padding: 0.65rem 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .stage-status {
+    font-size: 0.8125rem;
+  }
+
+  .stage-topbar-hint {
+    font-size: 0.75rem;
+  }
+
+  .stage-canvas-wrap {
+    height: 290px;
+  }
+
+  .stage-dock {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.65rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .stage-dock-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .stage-dock-btn {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .stage-dock-btn--shuffle {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .stage-topbar-hint {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference (Gentler Motion: Keep Opacity/Color, Drop Movement)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    transform: none;
+    transition: opacity var(--motion-micro) var(--ease-out);
+    will-change: auto;
+  }
+
+  .reveal-block[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stage-dock-btn:active {
+    transform: none;
+  }
+}
