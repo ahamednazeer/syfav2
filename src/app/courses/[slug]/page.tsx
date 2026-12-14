@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { COURSES, getCourseBySlug } from '@/data/courses';
 import CourseDetailClient from '@/components/courses/CourseDetailClient';
+import { getSiteUrl } from '@/lib/site';
 
 interface CourseDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -23,6 +24,8 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
     };
   }
 
+  const siteUrl = getSiteUrl();
+
   return {
     title: course.title,
     description: `${course.headline} ${course.summary}`,
@@ -30,7 +33,7 @@ export async function generateMetadata({ params }: CourseDetailPageProps): Promi
       title: `${course.title} | SYFA Studio`,
       description: course.headline,
       type: 'website',
-      url: `https://syfa-studio.example/courses/${course.slug}`,
+      url: `${siteUrl}/courses/${course.slug}`,
     },
   };
 }
@@ -43,6 +46,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     notFound();
   }
 
+  const siteUrl = getSiteUrl();
   const currentIndex = COURSES.findIndex((item) => item.slug === course.slug);
   const otherCourses = [1, 2, 3]
     .map((offset) => COURSES[(currentIndex + offset) % COURSES.length])
@@ -53,14 +57,14 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     '@type': 'Course',
     name: course.title,
     description: course.summary,
-    url: `https://syfa-studio.example/courses/${course.slug}`,
+    url: `${siteUrl}/courses/${course.slug}`,
     educationalLevel: course.difficulty,
     teaches: course.skills,
     coursePrerequisites: course.prerequisites,
     provider: {
       '@type': 'EducationalOrganization',
       name: 'SYFA Studio',
-      url: 'https://syfa-studio.example',
+      url: siteUrl,
     },
     syllabusSections: course.sprints.map((sprint) => ({
       '@type': 'Syllabus',

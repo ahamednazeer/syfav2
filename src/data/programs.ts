@@ -1,16 +1,23 @@
 import type { FaqItem, PosterTheme, TrainingProgram } from '@/types/content';
 
+const configuredEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+const configuredPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim();
+const configuredLocation = process.env.NEXT_PUBLIC_STUDIO_LOCATION?.trim();
+const configuredHours = process.env.NEXT_PUBLIC_STUDIO_HOURS?.trim();
+const hasLiveContact = Boolean(configuredEmail || configuredPhone);
+
 export const STUDIO_CONFIG = {
   brandName: 'SYFA',
   tagline: 'Build projects you can actually defend.',
   subTagline: 'Hands-on Final-Year Projects, Technical Courses, Internships, IPT & Campus Workshops for CS & IT Students.',
-  email: 'hello@syfa-studio.example',
-  phone: '+91 90000 00000',
-  locationNotice: '[City & Campus Address: Confirmed Before Launch]',
-  studioHours: 'Monday – Saturday · 10:00 AM – 6:30 PM IST (Provisional)',
-  isProvisional: true,
-  provisionalNotice:
-    'Contact details and studio address shown here are provisional launch placeholders. Catalog projects and course tracks are sample offerings tailored to student and department requirements on enquiry.',
+  email: configuredEmail || 'hello@syfa-studio.example',
+  phone: configuredPhone || '+91 90000 00000',
+  locationNotice: configuredLocation || '[City & Campus Address: Confirmed Before Launch]',
+  studioHours: configuredHours || 'Monday – Saturday · 10:00 AM – 6:30 PM IST',
+  isProvisional: !hasLiveContact,
+  provisionalNotice: hasLiveContact
+    ? 'Catalog projects and course tracks are customized to student and university department requirements on enquiry.'
+    : 'Contact details and studio address shown here are provisional launch placeholders. Catalog projects and course tracks are sample offerings tailored to student and department requirements on enquiry.',
 } as const;
 
 export const TRAINING_PROGRAMS: TrainingProgram[] = [

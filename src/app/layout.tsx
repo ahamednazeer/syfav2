@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import { getSiteUrl } from '@/lib/site';
 import '@/styles/globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -25,8 +26,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const SITE_URL = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://syfa-studio.example'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'SYFA Studio — Final-Year Software Projects, Hands-On Courses & Internships',
     template: '%s | SYFA Studio',
@@ -36,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://syfa-studio.example',
+    url: SITE_URL,
     siteName: 'SYFA Studio',
     title: 'SYFA Studio — Final-Year Software Projects, Hands-On Courses & Internships',
     description:
@@ -58,7 +61,7 @@ const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   name: 'SYFA Studio',
-  url: 'https://syfa-studio.example',
+  url: SITE_URL,
   description:
     'Hands-on software project mentorship, practical technical courses, internships, in-plant training, and campus workshops for CS, IT, MCA, BCA, and Diploma students.',
   knowsAbout: [

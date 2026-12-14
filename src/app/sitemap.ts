@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { PROJECTS } from '@/data/projects';
 import { COURSES } from '@/data/courses';
+import { getSiteUrl } from '@/lib/site';
 
-const BASE_URL = 'https://syfa-studio.example';
+const BASE_URL = getSiteUrl();
 
 const STATIC_ROUTES = [
   { path: '', priority: 1.0, changeFrequency: 'weekly' as const },

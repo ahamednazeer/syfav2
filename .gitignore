@@ -12,6 +12,7 @@ next-env.d.ts
 
 # Environment & local files
 .env*
+!.env.example
 .DS_Store
 
 # Local agent skills (tracked in separate agent-skills repo)

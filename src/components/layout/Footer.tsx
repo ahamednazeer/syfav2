@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { STUDIO_CONFIG } from '@/data/programs';
 
 const EXPLORE_LINKS = [
   { label: 'Projects', href: '/projects' },
@@ -25,13 +26,14 @@ export function Footer() {
               students who want to ship real work and explain every line with confidence.
             </p>
             <div className="footer-desk-note">
-              <strong>Provisional Studio Desk</strong>
-              <span>Email: hello@syfa-studio.example</span>
-              <span>Phone / WhatsApp: +91 00000 00000</span>
-              <span>Hours: Mon–Sat, 9:30 AM – 6:30 PM</span>
+              <strong>
+                {STUDIO_CONFIG.isProvisional ? 'Provisional Studio Desk' : 'Studio Desk'}
+              </strong>
+              <span>Email: {STUDIO_CONFIG.email}</span>
+              <span>Phone / WhatsApp: {STUDIO_CONFIG.phone}</span>
+              <span>Hours: {STUDIO_CONFIG.studioHours}</span>
               <span className="footer-desk-disclaimer">
-                Demonstration catalog &amp; provisional contact placeholders shown pending official
-                studio launch.
+                {STUDIO_CONFIG.provisionalNotice}
               </span>
             </div>
           </div>

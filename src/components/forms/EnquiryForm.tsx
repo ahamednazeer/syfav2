@@ -20,7 +20,7 @@ interface FormValues {
 
 interface EnquirySuccessPayload {
   ok: true;
-  mode: 'local-preview';
+  mode: 'delivered' | 'local-preview';
   referenceId: string;
   receivedAt: string;
   summary: {
@@ -208,7 +208,7 @@ export function EnquiryForm({
       setReceipt(data);
       setErrors({});
     } catch {
-      setFormError('Could not reach the local preview endpoint. Please try again.');
+      setFormError('Could not reach the enquiry endpoint. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -229,6 +229,7 @@ export function EnquiryForm({
   }
 
   if (receipt) {
+    const isDelivered = receipt.mode === 'delivered';
     return (
       <div className={compact ? 'enquire-form-wrap enquire-form-wrap--compact' : 'enquire-form-wrap'}>
         <div
@@ -238,10 +239,12 @@ export function EnquiryForm({
           role="status"
           aria-live="polite"
         >
-          <h3>Enquiry preview captured!</h3>
+          <h3>{isDelivered ? 'Enquiry received!' : 'Enquiry preview captured!'}</h3>
           <p>
-            Your submission passed validation on our local preview endpoint. No external email,
-            SMS, or WhatsApp message was sent in preview mode.
+            {receipt.notice ??
+              (isDelivered
+                ? 'Your enquiry has been sent to the SYFA mentor desk. Keep your reference ID handy.'
+                : 'Your submission passed validation in preview mode without external delivery.')}
           </p>
 
           <div className="enquiry-summary">
@@ -436,10 +439,10 @@ export function EnquiryForm({
             className="btn btn-ultramarine"
             disabled={submitting}
           >
-            {submitting ? 'Sending preview…' : 'Send my enquiry'}
+            {submitting ? 'Sending enquiry…' : 'Send my enquiry'}
           </button>
           <span className="form-honesty">
-            Local preview mode — validates via API without sending external emails or WhatsApp messages.
+            Includes instant reference ID confirmation for follow-up with our mentor desk.
           </span>
         </div>
       </form>
